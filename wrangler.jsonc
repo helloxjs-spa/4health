@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "4health-site",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      // Self-reference required by OpenNext (must match "name").
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "4health-site",
+    },
+  ],
+  // Errors and request metadata only; never log form bodies or personal data.
+  "observability": {
+    "enabled": true,
+  },
+  // No incremental cache (R2): every page is dynamic because of the nonce CSP.
+  // Rate limiting binding is added in Phase 4 (forms).
+  // Secrets are set with `wrangler secret put`, never in this file.
+}

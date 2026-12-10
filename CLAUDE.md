@@ -1,0 +1,95 @@
+# 4Health — site institucional
+
+Site institucional da 4Health, uma empresa do Grupo EDASI. Substitui o WordPress em https://4healthedasi.com.
+Posicionamento: hub de conhecimento, colaboração, networking e inovação em tecnologia e cibersegurança para a saúde.
+
+@AGENTS.md
+
+## Stack
+
+- **Next.js 16 (App Router)**, React 19, **TypeScript strict** (TS 6.0: typescript-eslint ainda não suporta TS 7).
+- **Tailwind CSS v4** (tokens da marca em `src/app/globals.css`).
+- **Cloudflare Workers, plano Free**, via **OpenNext** (`@opennextjs/cloudflare`). Config em `wrangler.jsonc` e `open-next.config.ts`.
+- **zod** para variáveis de ambiente e formulários.
+- Testes: **Vitest** (unit), **Playwright + axe** (e2e, cabeçalhos, acessibilidade).
+- Conteúdo **no repositório** (arquivos tipados/MDX em `src/content/`). Não há CMS.
+- Node 22 (`.nvmrc`), npm com lockfile e versões exatas (`.npmrc` → `save-exact`).
+
+## Comandos
+
+| Comando                           | O que faz                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                     | Servidor de desenvolvimento (localhost:3000)                                                                                         |
+| `npm run build`                   | Build Next.js                                                                                                                        |
+| `npm run check`                   | lint + typecheck + format:check + testes unitários (rode antes de concluir qualquer tarefa)                                          |
+| `npm run lint` / `lint:fix`       | ESLint (zero warnings)                                                                                                               |
+| `npm run typecheck`               | `next typegen` + `tsc --noEmit`                                                                                                      |
+| `npm run format` / `format:check` | Prettier                                                                                                                             |
+| `npm run test` / `test:watch`     | Vitest                                                                                                                               |
+| `npm run test:e2e`                | Playwright contra `next start` (exige `npm run build` antes). Com `E2E_BASE_URL=http://localhost:8787` testa o preview da Cloudflare |
+| `npm run cf:build`                | Build do Worker (OpenNext)                                                                                                           |
+| `npm run preview`                 | Build + preview local no runtime da Cloudflare (workerd)                                                                             |
+| `npm run deploy`                  | Build + deploy na Cloudflare (exige `wrangler login`)                                                                                |
+| `npm run cf-typegen`              | Regenera `cloudflare-env.d.ts` após mudar `wrangler.jsonc`                                                                           |
+
+## Estrutura
+
+```
+src/
+  app/          rotas (App Router); páginas em pt-BR com slugs em português
+  components/   layout/, sections/, ui/, forms/, consent/
+  content/      conteúdo do site (eventos, equipe, pilares, patrocinadores, artigos)
+  lib/          env.ts, security/, validation/, seo/, mail.ts
+  actions/      Server Actions dos formulários
+  proxy.ts      gera o nonce da CSP por requisição (Next 16: "proxy" substitui "middleware")
+tests/e2e/      Playwright
+public/_headers cabeçalhos dos assets estáticos servidos direto pela Cloudflare
+```
+
+Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+ `/agenda/[slug]`) · `/conhecimento` (+ `[slug]`) · `/seja-parceiro` · `/contato` · `/privacidade` · `/termos`.
+
+## Regras de conteúdo (do briefing, obrigatórias)
+
+- **Não inventar** clientes, parceiros, números, certificações, datas, depoimentos ou serviços. Texto não validado leva a marca `[A VALIDAR]` e não pode ir para produção.
+- **Sem linguagem de consultoria** ("consultoria", "soluções", "projetos sob medida", "fale sobre seu desafio"). A 4Health não é consultoria, revendedora nem só organizadora de eventos.
+- **Nada do Alma Cyber Security Summit** (números de público, estados, logos de apoio) é atribuído à 4Health. Logos permitidos: patrocinadores do evento do Hospital Amaral Carvalho (HAC), rotulados como tal.
+- **Preços de patrocínio nunca vão para o site.** O interessado usa o formulário "Seja um parceiro" e a equipe envia o mídia kit manualmente (sem resposta automática por e-mail).
+- Rodapé: "Uma empresa do Grupo EDASI" + assinatura "Conectando pessoas, conhecimento e inovação para transformar a saúde." **Não** mostrar razão social/CNPJ no rodapé; eles aparecem só na Política de Privacidade (controladora: EDASI Treinamentos e Serviços em Saúde e Segurança Ltda).
+- Página só em pt-BR. Sem newsletter. Sem analytics por enquanto.
+- Inscrições em eventos: link externo para a Lets Eventos (não embutir formulário/iframe).
+- WhatsApp: `https://wa.me/5511954203449?text=` + "Gostaria de mais informações sobre o evento e sobre a 4Health" (URL-encoded).
+- Dados estruturados: `Organization` (com `parentOrganization` Grupo EDASI), `Event` por evento, `WebSite` e `BreadcrumbList`. **Nunca** `MedicalOrganization`.
+- Fotos de pessoas (equipe, eventos) só com autorização de uso de imagem confirmada.
+
+## Segurança (obrigatória, não é opcional)
+
+- **Segredos**: nunca no código nem no git. Local: `.env.local` (Next) e `.dev.vars` (wrangler). Produção: `npx wrangler secret put NOME`. Toda variável nova entra **sem valor** no `.env.example` e no schema de `src/lib/env.ts`. `NEXT_PUBLIC_*` só para dados realmente públicos.
+- **CSP com nonce** (`src/proxy.ts` + `src/lib/security/csp.ts`). Por isso:
+  - todas as páginas renderizam por requisição (`await connection()` no layout raiz — não remover);
+  - `cacheComponents`/PPR ficam **desligados** (incompatíveis com nonce);
+  - nunca adicionar `'unsafe-inline'` ou `'unsafe-eval'` em `script-src` de produção;
+  - origem de terceiros nova → adicionar só na diretiva específica e cobrir no teste `csp.test.ts`;
+  - evitar a prop `style={}` (atributos de estilo inline são bloqueados); use classes Tailwind.
+  - **Risco conhecido:** na Cloudflare, o `proxy.ts` (Node.js) é suportado pelo OpenNext como **experimental** (aviso no `cf:build`). Validado em 2026-12-09 no preview (workerd): nonce por requisição, cabeçalhos e e2e OK. Após qualquer atualização do Next/OpenNext, rode `npm run preview` e `E2E_BASE_URL=http://localhost:8787 npm run test:e2e`. Plano B se quebrar: mover a geração do nonce para um worker customizado que envolve `.open-next/worker.js`.
+- **Limites do plano Free**: Worker ≤ 3 MiB gzip (medido: ~0,97 MiB em 2026-12-09; a CI imprime o tamanho) e 10 ms de CPU por requisição — medir no primeiro deploy (Workers Logs) antes de adicionar dependências pesadas no servidor.
+- **Cabeçalhos estáticos** em `src/lib/security/headers.ts` (aplicados por `next.config.ts`) e espelhados em `public/_headers` para os assets. Mudou um, mude o outro.
+- **Formulários**: Server Actions + schema zod validado **no servidor**; normalizar/limitar tamanho de cada campo; rate limiting (binding da Cloudflare); honeypot + Turnstile; consentimento obrigatório com link para `/privacidade`; erros genéricos para o usuário (nunca stack, nome de serviço ou mensagem do provedor); nunca logar o conteúdo enviado.
+- **Dados pessoais mínimos**: nada de dados de saúde, CPF ou telefone obrigatório. Formulários enviam e-mail para contato@4healthedasi.com e não guardam em banco.
+- **LGPD/cookies**: scripts de analytics/marketing só carregam após opt-in. Hoje não há nenhum, então o banner fica desligado (a estrutura em `components/consent/` existe para ligar quando houver). Vídeos do YouTube: `youtube-nocookie` + carregar só após clique.
+- **HTML bruto proibido**: `dangerouslySetInnerHTML` é erro de lint. Única exceção prevista: JSON-LD, num único componente que escapa `<` (`<`) e traz `eslint-disable` com justificativa.
+- **Links externos**: sempre `rel="noopener noreferrer"` (use o componente `ExternalLink`).
+- **Fontes** auto-hospedadas via `next/font` — nada carregado do Google Fonts ou outras CDNs.
+- **Dependências**: só pacotes conhecidos e mantidos; versão exata; `npm audit --audit-level=high` precisa passar; Dependabot ativo. Overrides em `package.json` precisam de comentário no PR explicando o motivo (hoje: `terser` corrigido, GHSA-6jpm-p5cq-9q44).
+
+## Padrões de código
+
+- Server Components por padrão; `"use client"` só onde há interatividade.
+- Imports com alias `@/`; `import type` para tipos (lint exige).
+- Componentes em PascalCase, um por arquivo; nomes de código e comentários em inglês, textos do site em pt-BR.
+- Acessibilidade WCAG 2.2 AA: HTML semântico, um `h1` por página, foco visível, contraste da paleta já verificado; cada rota nova entra em `tests/e2e/accessibility.spec.ts`.
+- Mobile-first; imagens otimizadas com `alt` descritivo (ou `alt=""` se decorativas).
+- Antes de usar uma API do Next.js, leia o guia em `node_modules/next/dist/docs/` (a versão instalada difere do conhecimento prévio).
+
+## Identidade visual
+
+Paleta: preto `#000000`, azul profundo `#050B15` (fundos), azul tecnológico `#10243E`, dourado `#DDB34F` (títulos/destaques), amarelo `#F4B94E` (número 4 e ações), branco `#FFFFFF`, cinza claro `#B8C1CC` (texto secundário). Tipografia: Montserrat (títulos), Inter (texto). Visual: fundos escuros, ondas digitais e circuitos discretos, detalhes dourados; fotos reais de pessoas e eventos; evitar cadeados, escudos e hackers encapuzados.
