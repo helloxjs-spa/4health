@@ -6,8 +6,8 @@ import { StaticImage } from "./StaticImage";
 
 /**
  * 4Health logo for dark backgrounds (official artwork, not recreated).
- * Source file is low resolution (233×53); replace with the high-resolution
- * original when available — keep it at most ~half its pixel width on screen.
+ * Asset is 330×72: the official black-background file with only the pure
+ * black keyed out (brand colors untouched). Display at ≤165px wide for 2× screens.
  */
 export function Logo({ priority = false }: { priority?: boolean }) {
   return (

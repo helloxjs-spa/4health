@@ -89,7 +89,8 @@ Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+
 - Componentes em PascalCase, um por arquivo; nomes de código e comentários em inglês, textos do site em pt-BR.
 - Acessibilidade WCAG 2.2 AA: HTML semântico, um `h1` por página, foco visível, contraste da paleta já verificado; cada rota nova entra em `tests/e2e/accessibility.spec.ts`.
 - Mobile-first; imagens otimizadas com `alt` descritivo (ou `alt=""` se decorativas).
-- Imagens: originais brutos ficam em `_insumos/` (fora do git); versões redimensionadas (≈2× o tamanho exibido) vão para `src/assets/`. Logos oficiais não podem ser redesenhados — só recortados/redimensionados. Exceção aprovada para revisão: versão branca monocromática do logo do Grupo EDASI para fundo escuro.
+- Imagens: originais brutos ficam em `_insumos/` (fora do git); versões redimensionadas (≈2× o tamanho exibido) vão para `src/assets/`. Logos oficiais não podem ser redesenhados — só recortados, redimensionados ou ter o fundo sólido removido (versões oficiais para fundo escuro enviadas em 2026-12-14). Grupo EDASI linka para https://institutoedasi.com.br/.
+- Redes sociais (LinkedIn, Instagram) aparecem no rodapé **sem link** até a equipe enviar os perfis oficiais: preencher `url` em `src/content/site.ts`.
 - Dados institucionais (contato, menu, endereço) vivem em `src/content/site.ts`; valores ainda não confirmados ficam `null`/vazios e a interface os esconde.
 - Antes de usar uma API do Next.js, leia o guia em `node_modules/next/dist/docs/` (a versão instalada difere do conhecimento prévio).
 

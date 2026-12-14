@@ -4,14 +4,16 @@
  * the UI hides them instead of inventing placeholders.
  */
 
+export type SocialNetwork = "linkedin" | "instagram";
+export type SocialProfile = { network: SocialNetwork; label: string; url: string | null };
+
 export const site = {
   name: "4Health",
   tagline: "Conectando pessoas, conhecimento e inovação para transformar a saúde.",
   groupLine: "Uma empresa do Grupo EDASI",
   group: {
     name: "Grupo EDASI",
-    // Official URL of Grupo EDASI — pending confirmation (null hides the link).
-    url: null as string | null,
+    url: "https://institutoedasi.com.br/" as string | null,
   },
   contact: {
     email: "contato@4healthedasi.com",
@@ -28,8 +30,12 @@ export const site = {
       country: "BR",
     },
   },
-  // Official profiles — pending (empty list hides the block).
-  social: [] as ReadonlyArray<{ label: string; url: string }>,
+  // Networks shown in the footer. `url: null` = profile link not provided yet:
+  // the item is displayed without a link (team decision, 2026-12-14).
+  social: [
+    { network: "linkedin", label: "LinkedIn", url: null },
+    { network: "instagram", label: "Instagram", url: null },
+  ] as ReadonlyArray<SocialProfile>,
 } as const;
 
 export function whatsappUrl(): string {

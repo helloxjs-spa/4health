@@ -15,6 +15,15 @@ test.describe("layout base", () => {
     const footer = page.locator("footer");
     await expect(footer.getByText("Uma empresa do Grupo EDASI")).toBeVisible();
     await expect(footer.getByAltText("Grupo EDASI")).toBeVisible();
+    await expect(footer.getByRole("link", { name: /Grupo EDASI/ })).toHaveAttribute(
+      "href",
+      "https://institutoedasi.com.br/",
+    );
+    // Social networks are listed but have no link until profile URLs exist.
+    const social = footer.getByRole("list", { name: "Redes sociais" });
+    await expect(social).toContainText("LinkedIn");
+    await expect(social).toContainText("Instagram");
+    await expect(social.getByRole("link")).toHaveCount(0);
     await expect(
       footer.getByText("Conectando pessoas, conhecimento e inovação para transformar a saúde."),
     ).toBeVisible();

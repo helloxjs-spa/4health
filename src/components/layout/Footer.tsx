@@ -4,6 +4,7 @@ import edasiLogo from "@/assets/brand/grupo-edasi-branco.png";
 import { Container } from "@/components/ui/Container";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Logo } from "@/components/ui/Logo";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { StaticImage } from "@/components/ui/StaticImage";
 import { legalNav, mainNav, site, whatsappUrl } from "@/content/site";
 
@@ -22,7 +23,13 @@ export function Footer() {
           <p className="max-w-sm text-sm text-mist">{site.tagline}</p>
           <div className="space-y-2">
             <p className="text-sm font-medium text-white">{site.groupLine}</p>
-            {group.url ? <ExternalLink href={group.url}>{edasiImage}</ExternalLink> : edasiImage}
+            {group.url ? (
+              <ExternalLink href={group.url} className="inline-block rounded-sm">
+                {edasiImage}
+              </ExternalLink>
+            ) : (
+              edasiImage
+            )}
           </div>
         </div>
 
@@ -52,13 +59,31 @@ export function Footer() {
                 WhatsApp {contact.whatsapp.display}
               </ExternalLink>
             </li>
-            {site.social.map((profile) => (
-              <li key={profile.url}>
-                <ExternalLink href={profile.url} className={linkClass}>
+          </ul>
+          <ul aria-label="Redes sociais" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {site.social.map((profile) => {
+              const content = (
+                <>
+                  <SocialIcon network={profile.network} />
                   {profile.label}
-                </ExternalLink>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={profile.network}>
+                  {profile.url ? (
+                    <ExternalLink
+                      href={profile.url}
+                      className={`inline-flex items-center gap-2 ${linkClass}`}
+                    >
+                      {content}
+                    </ExternalLink>
+                  ) : (
+                    // Profile URL not provided yet: shown without a link.
+                    <span className="inline-flex items-center gap-2 text-mist">{content}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <address className="mt-4 text-sm text-mist not-italic">
             {contact.address.street} – {contact.address.district}
