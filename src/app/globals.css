@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+/*
+ * 4Health brand tokens (briefing, section 05). HEX values were suggested
+ * from the existing artwork, not from an approved brand manual.
+ * Contrast checked against navy-950 (#050B15): gold 9.9:1, gray 10.6:1,
+ * white 19.6:1 — all pass WCAG AA for body text.
+ */
+@theme {
+  --color-brand-black: #000000;
+  --color-navy-950: #050b15; /* azul profundo — fundos principais */
+  --color-navy-800: #10243e; /* azul tecnológico — profundidade e grafismos */
+  --color-navy-700: #1a3355; /* derived: borders on navy-800 */
+  --color-gold: #ddb34f; /* dourado institucional — títulos e destaques */
+  --color-brand-yellow: #f4b94e; /* amarelo da marca — número 4 e ações */
+  --color-mist: #b8c1cc; /* cinza claro — textos secundários */
+  --color-whatsapp: #0e7a6e; /* white text on it: 5.3:1 */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-navy-950 text-white antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* sticky header */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance;
+  }
+
+  /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.11). */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-yellow;
+  }
+}

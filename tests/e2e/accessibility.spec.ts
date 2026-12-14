@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Add each new route here as pages are built (Phase 3).
-const ROUTES = ["/"];
+const ROUTES = ["/", "/rota-que-nao-existe"];
 
 for (const route of ROUTES) {
   test(`${route} has no WCAG 2.x A/AA violations`, async ({ page }) => {

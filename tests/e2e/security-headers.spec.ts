@@ -28,15 +28,22 @@ test.describe("security headers", () => {
     expect(first).not.toBe(second);
   });
 
-  test("every inline script in the page carries the nonce", async ({ page }) => {
-    const violations: string[] = [];
-    page.on("console", (message) => {
-      if (message.type() === "error" && /Content Security Policy/i.test(message.text())) {
-        violations.push(message.text());
-      }
+  // Catches scripts without nonce and inline `style` attributes (e.g. next/image).
+  for (const route of ["/", "/rota-que-nao-existe"]) {
+    test(`${route} renders without CSP violations`, async ({ page }) => {
+      const violations: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" && /Content Security Policy/i.test(message.text())) {
+          violations.push(message.text());
+        }
+      });
+      await page.goto(route);
+      await page.waitForLoadState("load");
+      // Open the mobile menu when present, so client-side UI is exercised too.
+      const toggle = page.getByRole("button", { name: "Abrir menu" });
+      if (await toggle.isVisible()) await toggle.click();
+      await page.waitForTimeout(1500);
+      expect(violations).toEqual([]);
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    expect(violations).toEqual([]);
-  });
+  }
 });

@@ -6,6 +6,11 @@ import { securityHeaders } from "./src/lib/security/headers";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    // No runtime image optimization on Cloudflare (would need the paid-usage
+    // Images binding). Assets are pre-sized; photos get build-time variants.
+    unoptimized: true,
+  },
   // `cacheComponents` / partial prerendering are intentionally OFF:
   // they are incompatible with the nonce-based CSP (see src/proxy.ts).
   turbopack: {

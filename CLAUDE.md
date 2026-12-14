@@ -70,8 +70,9 @@ Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+
   - nunca adicionar `'unsafe-inline'` ou `'unsafe-eval'` em `script-src` de produção;
   - origem de terceiros nova → adicionar só na diretiva específica e cobrir no teste `csp.test.ts`;
   - evitar a prop `style={}` (atributos de estilo inline são bloqueados); use classes Tailwind.
+  - **não usar `next/image`**: ele injeta `style="color:transparent"` e a CSP bloqueia. Use `StaticImage` (`src/components/ui/StaticImage.tsx`) com imagens importadas de `src/assets/`, já no tamanho certo. O teste e2e de CSP falha se surgir estilo inline.
   - **Risco conhecido:** na Cloudflare, o `proxy.ts` (Node.js) é suportado pelo OpenNext como **experimental** (aviso no `cf:build`). Validado em 2026-12-09 no preview (workerd): nonce por requisição, cabeçalhos e e2e OK. Após qualquer atualização do Next/OpenNext, rode `npm run preview` e `E2E_BASE_URL=http://localhost:8787 npm run test:e2e`. Plano B se quebrar: mover a geração do nonce para um worker customizado que envolve `.open-next/worker.js`.
-- **Limites do plano Free**: Worker ≤ 3 MiB gzip (medido: ~0,97 MiB em 2026-12-09; a CI imprime o tamanho) e 10 ms de CPU por requisição — medir no primeiro deploy (Workers Logs) antes de adicionar dependências pesadas no servidor.
+- **Limites do plano Free**: Worker ≤ 3 MiB gzip (medido: ~1,2 MiB em 2026-12-14, após o layout base; a CI imprime o tamanho) e 10 ms de CPU por requisição — medir no primeiro deploy (Workers Logs) antes de adicionar dependências pesadas no servidor.
 - **Cabeçalhos estáticos** em `src/lib/security/headers.ts` (aplicados por `next.config.ts`) e espelhados em `public/_headers` para os assets. Mudou um, mude o outro.
 - **Formulários**: Server Actions + schema zod validado **no servidor**; normalizar/limitar tamanho de cada campo; rate limiting (binding da Cloudflare); honeypot + Turnstile; consentimento obrigatório com link para `/privacidade`; erros genéricos para o usuário (nunca stack, nome de serviço ou mensagem do provedor); nunca logar o conteúdo enviado.
 - **Dados pessoais mínimos**: nada de dados de saúde, CPF ou telefone obrigatório. Formulários enviam e-mail para contato@4healthedasi.com e não guardam em banco.
@@ -88,6 +89,8 @@ Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+
 - Componentes em PascalCase, um por arquivo; nomes de código e comentários em inglês, textos do site em pt-BR.
 - Acessibilidade WCAG 2.2 AA: HTML semântico, um `h1` por página, foco visível, contraste da paleta já verificado; cada rota nova entra em `tests/e2e/accessibility.spec.ts`.
 - Mobile-first; imagens otimizadas com `alt` descritivo (ou `alt=""` se decorativas).
+- Imagens: originais brutos ficam em `_insumos/` (fora do git); versões redimensionadas (≈2× o tamanho exibido) vão para `src/assets/`. Logos oficiais não podem ser redesenhados — só recortados/redimensionados. Exceção aprovada para revisão: versão branca monocromática do logo do Grupo EDASI para fundo escuro.
+- Dados institucionais (contato, menu, endereço) vivem em `src/content/site.ts`; valores ainda não confirmados ficam `null`/vazios e a interface os esconde.
 - Antes de usar uma API do Next.js, leia o guia em `node_modules/next/dist/docs/` (a versão instalada difere do conhecimento prévio).
 
 ## Identidade visual

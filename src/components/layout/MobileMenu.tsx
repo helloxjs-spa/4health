@@ -1,0 +1,89 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+import { mainNav } from "@/content/site";
+
+import { isActivePath } from "./nav-utils";
+
+const PANEL_ID = "menu-mobile";
+
+/** Disclosure menu for small screens (button + list, WAI-ARIA pattern). */
+export function MobileMenu() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Close after navigating (adjusting state during render, no effect needed).
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div className="lg:hidden">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={PANEL_ID}
+        onClick={() => {
+          setOpen((value) => !value);
+        }}
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-navy-700 px-3 text-sm font-medium"
+      >
+        <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor">
+          {open ? (
+            <path strokeLinecap="round" strokeWidth="2" d="M6 6l12 12M18 6L6 18" />
+          ) : (
+            <path strokeLinecap="round" strokeWidth="2" d="M4 7h16M4 12h16M4 17h16" />
+          )}
+        </svg>
+      </button>
+
+      <nav
+        id={PANEL_ID}
+        aria-label="Principal"
+        hidden={!open}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-navy-700 bg-navy-950 shadow-lg shadow-black/50"
+      >
+        <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
+          {mainNav.map((item) => {
+            const active = isActivePath(pathname, item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex min-h-12 items-center border-b border-navy-800 text-base font-medium last:border-b-0 ${
+                    item.highlight ? "text-gold" : active ? "text-gold" : "text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  );
+}
