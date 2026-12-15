@@ -29,7 +29,8 @@ Posicionamento: hub de conhecimento, colaboração, networking e inovação em t
 | `npm run test:e2e`                | Playwright contra `next start` (exige `npm run build` antes). Com `E2E_BASE_URL=http://localhost:8787` testa o preview da Cloudflare |
 | `npm run cf:build`                | Build do Worker (OpenNext)                                                                                                           |
 | `npm run preview`                 | Build + preview local no runtime da Cloudflare (workerd)                                                                             |
-| `npm run deploy`                  | Build + deploy na Cloudflare (exige `wrangler login`)                                                                                |
+| `npm run deploy`                  | `check:publish` + build + deploy na Cloudflare (exige `wrangler login`)                                                              |
+| `npm run check:publish`           | Falha se ainda houver `[A VALIDAR]` ou `<DraftNotice>` em `src/app`/`src/content` (bloqueia o deploy)                                |
 | `npm run cf-typegen`              | Regenera `cloudflare-env.d.ts` após mudar `wrangler.jsonc`                                                                           |
 
 ## Estrutura
@@ -47,6 +48,11 @@ public/_headers cabeçalhos dos assets estáticos servidos direto pela Cloudflar
 ```
 
 Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+ `/agenda/[slug]`) · `/conhecimento` (+ `[slug]`) · `/seja-parceiro` · `/contato` · `/privacidade` · `/termos`.
+
+- `/agenda` e `/conhecimento` ainda **não existem** e estão com `hidden: true` em `fullNav` (`src/content/site.ts`). Ao criar a página: remover o flag, adicionar a rota em `tests/e2e/routes.ts` e ajustar os testes de menu.
+- Toda rota nova entra em `tests/e2e/routes.ts` (a11y, CSP, status 200 e links internos rodam sobre essa lista).
+- Textos institucionais vêm do briefing e dos prints da equipe e ficam em `src/content/` (`about.ts`, `pillars.ts`, `team.ts`). Não reescrever sem aprovação.
+- Minutas (Privacidade, Termos) usam `<DraftNotice>` + `robots: noindex` até a revisão jurídica.
 
 ## Regras de conteúdo (do briefing, obrigatórias)
 

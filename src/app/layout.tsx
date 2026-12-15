@@ -32,8 +32,6 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // Every page must render per request so Next.js can apply the CSP nonce
-  // generated in src/proxy.ts. Do not remove.
   await connection();
 
   return (

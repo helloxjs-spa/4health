@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { mainNav, whatsappUrl } from "./site";
+import { fullNav, mainNav, whatsappUrl } from "./site";
 
 describe("whatsappUrl", () => {
   it("points to wa.me with the approved, URL-encoded message", () => {
@@ -15,7 +15,7 @@ describe("whatsappUrl", () => {
 
 describe("navigation", () => {
   it("keeps the approved menu order", () => {
-    expect(mainNav.map((item) => item.label)).toEqual([
+    expect(fullNav.map((item) => item.label)).toEqual([
       "Início",
       "Quem somos",
       "Nossas iniciativas",
@@ -24,6 +24,13 @@ describe("navigation", () => {
       "Seja um parceiro",
       "Contato",
     ]);
-    expect(mainNav.filter((item) => item.highlight).map((item) => item.label)).toEqual(["Seja um parceiro"]);
+    expect(fullNav.filter((item) => item.highlight).map((item) => item.label)).toEqual(["Seja um parceiro"]);
+  });
+
+  it("shows only pages that are ready, preserving the order", () => {
+    const visible = fullNav.filter((item) => !item.hidden);
+    expect(mainNav).toEqual(visible);
+    expect(mainNav.map((item) => item.href)).not.toContain("/agenda");
+    expect(mainNav.map((item) => item.href)).not.toContain("/conhecimento");
   });
 });

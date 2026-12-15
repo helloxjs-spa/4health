@@ -45,6 +45,15 @@ export default defineConfig([
     },
   },
 
+  // Repository tooling scripts: read files from fixed repo folders and print reports.
+  {
+    files: ["scripts/**/*.mjs"],
+    rules: {
+      "no-console": "off",
+      "security/detect-non-literal-fs-filename": "off",
+    },
+  },
+
   // Accessibility: full recommended set (plugin registered by nextVitals).
   { rules: jsxA11y.flatConfigs.recommended.rules },
 

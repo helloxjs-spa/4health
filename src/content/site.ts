@@ -43,22 +43,29 @@ export function whatsappUrl(): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-export type NavItem = { label: string; href: string; highlight?: boolean };
+export type NavItem = { label: string; href: string; highlight?: boolean; hidden?: boolean };
 
 /**
- * Main navigation, in the order approved by the team. The highlighted item is
+ * Full menu, in the order approved by the team. The highlighted item is
  * rendered as a button at the end of the desktop header; mobile menu and
  * footer keep this exact order.
+ *
+ * `hidden: true` = page has no validated content yet: it stays out of the
+ * menu (briefing: publish only structured offers). Remove the flag when the
+ * page is built.
  */
-export const mainNav: ReadonlyArray<NavItem> = [
+export const fullNav: ReadonlyArray<NavItem> = [
   { label: "Início", href: "/" },
   { label: "Quem somos", href: "/quem-somos" },
   { label: "Nossas iniciativas", href: "/iniciativas" },
-  { label: "Agenda", href: "/agenda" },
-  { label: "Conhecimento", href: "/conhecimento" },
+  { label: "Agenda", href: "/agenda", hidden: true }, // waiting: event date and registration link
+  { label: "Conhecimento", href: "/conhecimento", hidden: true }, // waiting: first articles/videos
   { label: "Seja um parceiro", href: "/seja-parceiro", highlight: true },
   { label: "Contato", href: "/contato" },
 ];
+
+/** Menu actually shown on the site. */
+export const mainNav: ReadonlyArray<NavItem> = fullNav.filter((item) => !item.hidden);
 
 export const legalNav: ReadonlyArray<NavItem> = [
   { label: "Política de Privacidade", href: "/privacidade" },

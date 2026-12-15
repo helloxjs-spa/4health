@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { PUBLIC_ROUTES } from "./routes";
+
 test.describe("security headers", () => {
   test("HTML responses carry a nonce-based CSP and the static headers", async ({ request }) => {
     const response = await request.get("/");
@@ -29,7 +31,7 @@ test.describe("security headers", () => {
   });
 
   // Catches scripts without nonce and inline `style` attributes (e.g. next/image).
-  for (const route of ["/", "/rota-que-nao-existe"]) {
+  for (const route of PUBLIC_ROUTES) {
     test(`${route} renders without CSP violations`, async ({ page }) => {
       const violations: string[] = [];
       page.on("console", (message) => {
