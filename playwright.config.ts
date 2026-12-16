@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { TURNSTILE_TEST_SECRET_KEY, TURNSTILE_TEST_SITE_KEY } from "./src/lib/security/turnstile";
+
 const PORT = 3100;
 // Set E2E_BASE_URL to test another server, e.g. the Cloudflare preview
 // (`npm run preview` → http://localhost:8787). Otherwise `next start` is used.
@@ -28,6 +30,13 @@ export default defineConfig({
           url: `http://localhost:${PORT}`,
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
+          // Forms run for real but never deliver e-mail. Turnstile uses
+          // Cloudflare's public test keys (always pass).
+          env: {
+            MAIL_TRANSPORT: "log",
+            TURNSTILE_SITE_KEY: TURNSTILE_TEST_SITE_KEY,
+            TURNSTILE_SECRET_KEY: TURNSTILE_TEST_SECRET_KEY,
+          },
         },
       }),
 });

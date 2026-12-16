@@ -43,6 +43,13 @@ describe("buildCsp (production)", () => {
     expect(directive(csp, "base-uri")).toBe("base-uri 'self'");
   });
 
+  it("allows Cloudflare Turnstile only where it is needed", () => {
+    expect(directive(csp, "frame-src")).toBe("frame-src https://challenges.cloudflare.com");
+    expect(directive(csp, "script-src")).toContain("https://challenges.cloudflare.com");
+    expect(directive(csp, "default-src")).toBe("default-src 'self'");
+    expect(directive(csp, "connect-src")).toBe("connect-src 'self'");
+  });
+
   it("upgrades insecure requests", () => {
     expect(directive(csp, "upgrade-insecure-requests")).toBeDefined();
   });

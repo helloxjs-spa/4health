@@ -19,7 +19,16 @@
   "observability": {
     "enabled": true,
   },
+  // Forms: 5 submissions per minute per form and client IP (src/lib/security/rate-limit.ts).
+  // namespace_id is an arbitrary number, unique within the Cloudflare account.
+  "ratelimits": [
+    {
+      "name": "FORMS_RATE_LIMITER",
+      "namespace_id": "4401",
+      "simple": { "limit": 5, "period": 60 },
+    },
+  ],
   // No incremental cache (R2): every page is dynamic because of the nonce CSP.
-  // Rate limiting binding is added in Phase 4 (forms).
-  // Secrets are set with `wrangler secret put`, never in this file.
+  // Secrets are set with `wrangler secret put`, never in this file:
+  // RESEND_API_KEY, MAIL_FROM, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY.
 }
