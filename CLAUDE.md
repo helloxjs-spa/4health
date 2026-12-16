@@ -49,7 +49,8 @@ public/_headers cabeçalhos dos assets estáticos servidos direto pela Cloudflar
 
 Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+ `/agenda/[slug]`) · `/conhecimento` (+ `[slug]`) · `/seja-parceiro` · `/contato` · `/privacidade` · `/termos`.
 
-- `/agenda` e `/conhecimento` ainda **não existem** e estão com `hidden: true` em `fullNav` (`src/content/site.ts`). Ao criar a página: remover o flag, adicionar a rota em `tests/e2e/routes.ts` e ajustar os testes de menu.
+- `/conhecimento` ainda **não existe** e está com `hidden: true` em `fullNav` (`src/content/site.ts`). Ao criar a página: remover o flag, adicionar a rota em `tests/e2e/routes.ts` e ajustar os testes de menu.
+- `/agenda` lista os eventos de `src/content/events.ts` (próximos × realizados, calculado por requisição no fuso de São Paulo). Sem link de inscrição → "Inscrições em breve"; sem patrocinadores → seção oculta. `/agenda/[slug]` só quando houver programação validada.
 - Toda rota nova entra em `tests/e2e/routes.ts` (a11y, CSP, status 200 e links internos rodam sobre essa lista).
 - Textos institucionais vêm do briefing e dos prints da equipe e ficam em `src/content/` (`about.ts`, `pillars.ts`, `team.ts`). Não reescrever sem aprovação.
 - Minutas (Privacidade, Termos) usam `<DraftNotice>` + `robots: noindex` até a revisão jurídica.

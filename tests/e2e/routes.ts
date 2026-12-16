@@ -3,6 +3,7 @@ export const PUBLIC_ROUTES = [
   "/",
   "/quem-somos",
   "/iniciativas",
+  "/agenda",
   "/seja-parceiro",
   "/contato",
   "/privacidade",

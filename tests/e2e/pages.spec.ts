@@ -60,6 +60,21 @@ test.describe("pages", () => {
       .toBe(true);
   });
 
+  test("agenda shows the HAC meeting with only validated data", async ({ page }) => {
+    await page.goto("/agenda");
+    const card = page.getByRole("article", {
+      name: "2º Encontro de Cibersegurança do Hospital Amaral Carvalho",
+    });
+    await expect(card).toBeVisible();
+    await expect(card.locator('time[datetime="2027-03-20"]')).toHaveText("sábado, 20 de março de 2027");
+    await expect(card).toContainText("Jaú/SP");
+    // No registration link or sponsors until the team sends them.
+    await expect(card.getByText("Inscrições em breve")).toBeVisible();
+    await expect(card.getByRole("link", { name: /inscrição/i })).toHaveCount(0);
+    await expect(card).not.toContainText("Patrocinadores");
+    await expect(page.locator("main")).not.toContainText("R$");
+  });
+
   test("partner page never shows sponsorship prices", async ({ page }) => {
     await page.goto("/seja-parceiro");
     await expect(page.locator("main")).not.toContainText("R$");

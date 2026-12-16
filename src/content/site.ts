@@ -58,7 +58,7 @@ export const fullNav: ReadonlyArray<NavItem> = [
   { label: "Início", href: "/" },
   { label: "Quem somos", href: "/quem-somos" },
   { label: "Nossas iniciativas", href: "/iniciativas" },
-  { label: "Agenda", href: "/agenda", hidden: true }, // waiting: event date and registration link
+  { label: "Agenda", href: "/agenda" },
   { label: "Conhecimento", href: "/conhecimento", hidden: true }, // waiting: first articles/videos
   { label: "Seja um parceiro", href: "/seja-parceiro", highlight: true },
   { label: "Contato", href: "/contato" },

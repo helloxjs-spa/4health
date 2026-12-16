@@ -85,11 +85,12 @@ test.describe("mobile menu", () => {
     await expect(closeToggle).toHaveAttribute("aria-expanded", "true");
 
     const menu = page.locator("#menu-mobile");
-    // Agenda and Conhecimento stay hidden until they have validated content.
+    // Conhecimento stays hidden until it has validated content.
     await expect(menu.getByRole("link")).toHaveText([
       "Início",
       "Quem somos",
       "Nossas iniciativas",
+      "Agenda",
       "Seja um parceiro",
       "Contato",
     ]);
@@ -121,6 +122,8 @@ test.describe("desktop navigation", () => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Principal" });
     await expect(nav.getByRole("link", { name: "Seja um parceiro" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Agenda" })).toHaveAttribute("href", "/agenda");
+    await expect(nav.getByRole("link", { name: "Conhecimento" })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: "Início" })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("button", { name: "Abrir menu" })).toBeHidden();
   });

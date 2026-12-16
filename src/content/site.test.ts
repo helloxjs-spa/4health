@@ -30,7 +30,7 @@ describe("navigation", () => {
   it("shows only pages that are ready, preserving the order", () => {
     const visible = fullNav.filter((item) => !item.hidden);
     expect(mainNav).toEqual(visible);
-    expect(mainNav.map((item) => item.href)).not.toContain("/agenda");
+    expect(mainNav.map((item) => item.href)).toContain("/agenda");
     expect(mainNav.map((item) => item.href)).not.toContain("/conhecimento");
   });
 });
