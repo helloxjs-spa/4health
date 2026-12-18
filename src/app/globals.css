@@ -257,13 +257,17 @@
   }
 }
 
+/* Transparent over the dark page top, solid once the page scrolls. */
 @keyframes header-solid {
   from {
-    background-color: rgb(5 11 21 / 0.7);
+    background-color: rgb(5 11 21 / 0);
+    border-color: rgb(255 255 255 / 0);
     box-shadow: none;
+    backdrop-filter: none;
   }
   to {
     background-color: rgb(5 11 21 / 0.96);
+    border-color: rgb(255 255 255 / 0.1);
     box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
   }
 }

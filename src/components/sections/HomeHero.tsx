@@ -1,0 +1,100 @@
+import Link from "next/link";
+
+import { Arrow } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import type { EventItem } from "@/content/events";
+import { dateParts } from "@/content/events";
+
+import { HeroNetwork } from "./HeroNetwork";
+
+/**
+ * Full-screen home hero that sits under the transparent header: the animated
+ * network fills the right side (where a photo would go), a dark veil keeps
+ * the text readable and the bottom dissolves into the ivory section below.
+ */
+export function HomeHero({ nextEvent }: { nextEvent: EventItem | undefined }) {
+  const nextParts = nextEvent ? dateParts(nextEvent.date) : null;
+
+  return (
+    <div className="tone-dark relative isolate -mt-[4.5rem] flex min-h-svh flex-col overflow-hidden bg-surface">
+      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
+      <div aria-hidden="true" className="glow glow-gold drift -top-40 right-[10%] -z-20 size-[640px]" />
+      <div
+        aria-hidden="true"
+        className="glow glow-blue drift bottom-[5%] left-[-15%] -z-20 size-[640px] [animation-delay:-8s]"
+      />
+      <div
+        aria-hidden="true"
+        className="enter-fade absolute inset-y-0 -right-1/3 -z-20 flex w-[140%] items-center [animation-duration:1.6s] sm:-right-[12%] sm:w-[90%] lg:-right-[4%] lg:w-[62%]"
+      >
+        <HeroNetwork className="float w-full opacity-35 sm:opacity-60 lg:opacity-100" />
+      </div>
+
+      {/* Readability veil (left) and fade into the ivory content (bottom). */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950 via-navy-950/75 to-transparent lg:via-navy-950/40"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-b from-transparent via-ivory/50 to-ivory sm:h-28"
+      />
+
+      <Container className="flex flex-1 items-center pt-[4.5rem] pb-32 sm:pb-36">
+        <div className="max-w-2xl">
+          {nextEvent && nextParts ? (
+            <Link
+              href="/agenda"
+              className="group enter inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 py-1.5 pr-4 pl-2 text-sm text-fg backdrop-blur-md transition-colors hover:border-gold"
+            >
+              <span className="relative flex size-2.5">
+                <span aria-hidden="true" className="ping-soft absolute inset-0 rounded-full bg-gold" />
+                <span aria-hidden="true" className="relative size-2.5 rounded-full bg-gold" />
+              </span>
+              <span>
+                <span className="font-semibold text-gold">Próximo encontro:</span> {nextParts.day}{" "}
+                {nextParts.month} {nextParts.year} · {nextEvent.city}/{nextEvent.region}
+              </span>
+              <Arrow className="text-gold" />
+            </Link>
+          ) : null}
+
+          <h1 className="enter mt-8 text-[2.6rem] leading-[1.08] font-semibold tracking-tight text-fg [animation-delay:150ms] sm:text-6xl xl:text-7xl">
+            O futuro da saúde se constrói{" "}
+            <span className="bg-linear-to-r from-gold to-brand-yellow bg-clip-text text-transparent">
+              em conjunto.
+            </span>
+          </h1>
+          <p className="enter mt-7 max-w-xl text-lg text-fg-muted [animation-delay:300ms] sm:text-xl">
+            Conectamos profissionais, instituições e empresas para impulsionar a evolução tecnológica e a
+            resiliência da saúde.
+          </p>
+
+          <div className="enter mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:450ms]">
+            <Link
+              href="/quem-somos"
+              className="group/btn inline-flex items-center gap-5 rounded-2xl border border-white/25 bg-white/10 py-1.5 pr-1.5 pl-6 font-semibold text-fg shadow-2xl shadow-black/30 backdrop-blur-md transition-colors duration-300 hover:border-gold/70 hover:bg-white/15"
+            >
+              Conheça a 4Health
+              <span
+                aria-hidden="true"
+                className="grid size-11 place-items-center rounded-xl bg-gold text-navy-950 transition-[transform,background-color] duration-300 group-hover/btn:rotate-45 group-hover/btn:bg-brand-yellow"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="size-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 14 14 6m-6.5 0H14v6.5" />
+                </svg>
+              </span>
+            </Link>
+            <Link
+              href="/seja-parceiro"
+              className="group inline-flex min-h-11 items-center gap-2 font-semibold text-fg transition-colors hover:text-gold"
+            >
+              Seja nosso parceiro
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+}

@@ -16,7 +16,8 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="tone-dark relative isolate overflow-hidden bg-surface">
+    // Pulled up under the transparent header (4.5rem), so the dark top runs to the page edge.
+    <div className="tone-dark relative isolate -mt-[4.5rem] overflow-hidden bg-surface">
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
       <div aria-hidden="true" className="glow glow-gold drift -top-40 right-[-10%] -z-10 size-[520px]" />
       <div
@@ -27,7 +28,7 @@ export function PageHeader({
         animated
         className="enter-fade absolute top-1/2 -right-16 hidden w-[560px] -translate-y-1/2 text-gold/30 md:block"
       />
-      <Container className="relative py-20 sm:py-28">
+      <Container className="relative pt-38 pb-20 sm:pt-46 sm:pb-28">
         <div className="enter">
           <Eyebrow>{eyebrow}</Eyebrow>
         </div>
