@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Fale com a 4Health pelo formulário, por WhatsApp ou e-mail.",
 };
 
-const cardClass = "rounded-xl border border-navy-700 bg-navy-950 p-6";
+const cardClass = "reveal card-hover rounded-2xl border border-line bg-card p-7";
 
 export default function ContatoPage() {
   const { contact } = site;
@@ -30,27 +30,27 @@ export default function ContatoPage() {
         <div className="max-w-2xl">{siteKey ? <ContactForm siteKey={siteKey} /> : <FormUnavailable />}</div>
       </Section>
 
-      <Section id="canais" tone="raised" title="Outros canais">
+      <Section id="canais" tone="light-alt" title="Outros canais">
         <div className="grid gap-4 md:grid-cols-2">
           <div className={cardClass}>
-            <h3 className="text-lg font-semibold text-gold">WhatsApp</h3>
-            <p className="mt-2 text-mist">{contact.whatsapp.display}</p>
+            <h3 className="text-lg font-semibold text-accent">WhatsApp</h3>
+            <p className="mt-2 text-fg-muted">{contact.whatsapp.display}</p>
             <ExternalLink href={whatsappUrl()} className={buttonClasses("primary", "mt-5")}>
               Conversar pelo WhatsApp
             </ExternalLink>
           </div>
 
           <div className={cardClass}>
-            <h3 className="text-lg font-semibold text-gold">E-mail</h3>
-            <p className="mt-2 text-mist">{contact.email}</p>
+            <h3 className="text-lg font-semibold text-accent">E-mail</h3>
+            <p className="mt-2 text-fg-muted">{contact.email}</p>
             <a href={`mailto:${contact.email}`} className={buttonClasses("outline", "mt-5")}>
               Enviar e-mail
             </a>
           </div>
 
           <div className={cardClass}>
-            <h3 className="text-lg font-semibold text-gold">Endereço</h3>
-            <address className="mt-2 text-mist not-italic">
+            <h3 className="text-lg font-semibold text-accent">Endereço</h3>
+            <address className="mt-2 text-fg-muted not-italic">
               {contact.address.street} – {contact.address.district}
               <br />
               {contact.address.city}/{contact.address.region}
@@ -58,20 +58,20 @@ export default function ContatoPage() {
           </div>
 
           <div className={cardClass}>
-            <h3 className="text-lg font-semibold text-gold">Redes sociais</h3>
+            <h3 className="text-lg font-semibold text-accent">Redes sociais</h3>
             <ul className="mt-3 space-y-2">
               {site.social.map((profile) => (
                 <li key={profile.network}>
                   {profile.url ? (
                     <ExternalLink
                       href={profile.url}
-                      className="inline-flex items-center gap-2 text-mist hover:text-gold"
+                      className="inline-flex items-center gap-2 text-fg-muted hover:text-accent"
                     >
                       <SocialIcon network={profile.network} />
                       {profile.label}
                     </ExternalLink>
                   ) : (
-                    <span className="inline-flex items-center gap-2 text-mist">
+                    <span className="inline-flex items-center gap-2 text-fg-muted">
                       <SocialIcon network={profile.network} />
                       {profile.label}
                     </span>

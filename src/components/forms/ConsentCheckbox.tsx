@@ -24,15 +24,18 @@ export function ConsentCheckbox({
           defaultChecked={defaultChecked}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(error && errorId)}
-          className="mt-1 size-5 shrink-0 accent-gold"
+          className="mt-1 size-5 shrink-0 accent-[var(--tone-accent)]"
         />
-        <label htmlFor={id} className="text-sm text-mist">
+        <label htmlFor={id} className="text-sm text-fg-muted">
           Li e concordo com a {/* New tab: reading the policy must not discard what was typed. */}
-          <ExternalLink href="/privacidade" className="font-semibold text-gold underline underline-offset-2">
+          <ExternalLink
+            href="/privacidade"
+            className="font-semibold text-accent underline underline-offset-2"
+          >
             Política de Privacidade
           </ExternalLink>{" "}
           e autorizo o uso dos dados informados para que a 4Health responda a este contato.
-          <span aria-hidden="true" className="text-brand-yellow">
+          <span aria-hidden="true" className="text-accent">
             {" "}
             *
           </span>

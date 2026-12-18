@@ -33,7 +33,7 @@ export default function IniciativasPage() {
         <PillarsGrid detailed />
       </Section>
 
-      <Section id="temas" tone="raised" title="Temas que nos movem">
+      <Section id="temas" tone="light-alt" title="Temas que nos movem">
         <ThemesGrid />
       </Section>
 

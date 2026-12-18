@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col font-sans">
         <SkipLink />
         <Header />
-        <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id={MAIN_CONTENT_ID} tabIndex={-1} className="tone-light flex-1 bg-surface focus:outline-none">
           {children}
         </main>
         <Footer />

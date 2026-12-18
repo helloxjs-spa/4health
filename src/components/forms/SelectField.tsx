@@ -17,7 +17,7 @@ export function SelectField({ formId, name, label, options, required = false, er
       <label htmlFor={id} className={labelClass}>
         {label}
         {required ? (
-          <span aria-hidden="true" className="text-brand-yellow">
+          <span aria-hidden="true" className="text-accent">
             {" "}
             *
           </span>

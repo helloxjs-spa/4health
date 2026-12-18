@@ -2,21 +2,26 @@ import type { ReactNode } from "react";
 
 import { Container } from "./Container";
 
-type Tone = "default" | "raised";
+export type Tone = "light" | "light-alt" | "dark" | "dark-alt" | "gold";
 
-const tones: Record<Tone, string> = {
-  default: "",
-  raised: "bg-navy-800/60 border-y border-navy-800",
+/** Background + color scheme of a section (see "Tones" in globals.css). */
+export const toneClasses: Record<Tone, string> = {
+  light: "tone-light bg-surface",
+  "light-alt": "tone-light bg-surface-2",
+  dark: "tone-dark bg-surface",
+  "dark-alt": "tone-dark bg-surface-2",
+  gold: "tone-gold bg-linear-to-r from-gold to-brand-yellow",
 };
 
-/** Page section with optional eyebrow, heading and intro. */
+/** Page section with optional eyebrow, heading and intro. Heading block reveals on scroll. */
 export function Section({
   id,
   eyebrow,
   title,
   intro,
-  tone = "default",
+  tone = "light",
   centered = false,
+  className = "",
   children,
 }: {
   id?: string;
@@ -25,6 +30,7 @@ export function Section({
   intro?: ReactNode;
   tone?: Tone;
   centered?: boolean;
+  className?: string;
   children?: ReactNode;
 }) {
   const headingId = id ? `${id}-titulo` : undefined;
@@ -32,26 +38,39 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title ? headingId : undefined}
-      className={`py-16 sm:py-20 ${tones[tone]}`}
+      className={`relative overflow-hidden py-20 sm:py-24 ${toneClasses[tone]} ${className}`}
     >
-      <Container>
+      <Container className="relative">
         {eyebrow || title || intro ? (
-          <div className={`max-w-3xl ${centered ? "mx-auto text-center" : ""}`}>
-            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <div className={`reveal max-w-3xl ${centered ? "mx-auto text-center" : ""}`}>
+            {eyebrow ? <Eyebrow centered={centered}>{eyebrow}</Eyebrow> : null}
             {title ? (
-              <h2 id={headingId} className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+              <h2
+                id={headingId}
+                className="mt-3 text-3xl leading-tight font-bold tracking-tight text-fg sm:text-4xl"
+              >
                 {title}
               </h2>
             ) : null}
-            {intro ? <div className="mt-4 space-y-4 text-lg text-mist">{intro}</div> : null}
+            {intro ? <div className="mt-5 space-y-4 text-lg text-fg-muted">{intro}</div> : null}
           </div>
         ) : null}
-        {children ? <div className={eyebrow || title || intro ? "mt-10" : ""}>{children}</div> : null}
+        {children ? <div className={eyebrow || title || intro ? "mt-12" : ""}>{children}</div> : null}
       </Container>
     </section>
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">{children}</p>;
+/** Small uppercase label above headings, with a gold rule. */
+export function Eyebrow({ children, centered = false }: { children: ReactNode; centered?: boolean }) {
+  return (
+    <p
+      className={`flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-accent uppercase ${
+        centered ? "justify-center" : ""
+      }`}
+    >
+      <span aria-hidden="true" className="h-px w-8 bg-gold" />
+      {children}
+    </p>
+  );
 }

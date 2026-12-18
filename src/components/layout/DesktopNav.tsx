@@ -14,17 +14,18 @@ export function DesktopNav() {
   const cta = mainNav.find((item) => item.highlight);
 
   return (
-    <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex">
-      <ul className="flex items-center gap-5">
+    <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+      <ul className="flex items-center gap-7">
         {links.map((item) => {
           const active = isActivePath(pathname, item.href);
           return (
             <li key={item.href}>
+              {/* Underline grows from the left on hover; stays for the current page. */}
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-sm font-medium transition-colors hover:text-gold ${
-                  active ? "text-gold" : "text-white"
+                className={`relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:text-gold hover:after:scale-x-100 ${
+                  active ? "text-gold after:scale-x-100" : "text-white after:scale-x-0"
                 }`}
               >
                 {item.label}
@@ -37,7 +38,7 @@ export function DesktopNav() {
         <Link
           href={cta.href}
           aria-current={isActivePath(pathname, cta.href) ? "page" : undefined}
-          className={buttonClasses("outline", "min-h-10 px-4 py-2")}
+          className={buttonClasses("primary", "min-h-10 px-5 py-2")}
         >
           {cta.label}
         </Link>

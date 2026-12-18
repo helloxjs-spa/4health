@@ -4,7 +4,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { EventCard } from "@/components/sections/EventCard";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { pastEvents, upcomingEvents } from "@/content/events";
+import { countdownLabel, pastEvents, upcomingEvents } from "@/content/events";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -32,17 +32,17 @@ export default function AgendaPage() {
           <ul className="space-y-6">
             {upcoming.map((event) => (
               <li key={event.slug}>
-                <EventCard event={event} />
+                <EventCard event={event} countdown={countdownLabel(event, now)} />
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-lg text-mist">Novos encontros serão anunciados em breve.</p>
+          <p className="text-lg text-fg-muted">Novos encontros serão anunciados em breve.</p>
         )}
       </Section>
 
       {past.length > 0 ? (
-        <Section id="realizados" tone="raised" title="Eventos realizados">
+        <Section id="realizados" tone="light-alt" title="Eventos realizados">
           <ul className="space-y-6">
             {past.map((event) => (
               <li key={event.slug}>

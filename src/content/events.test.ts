@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import type { EventItem } from "./events";
-import { events, formatEventDate, isUpcoming, pastEvents, todayInBrazil, upcomingEvents } from "./events";
+import {
+  countdownLabel,
+  dateParts,
+  daysUntil,
+  events,
+  formatEventDate,
+  isUpcoming,
+  pastEvents,
+  todayInBrazil,
+  upcomingEvents,
+} from "./events";
 
 const make = (slug: string, date: string): EventItem => ({
   slug,
@@ -62,6 +72,22 @@ describe("upcoming / past", () => {
     const now = new Date("2026-12-15T12:00:00Z");
     expect(upcomingEvents(now, list).map((e) => e.slug)).toEqual(["soon", "late"]);
     expect(pastEvents(now, list).map((e) => e.slug)).toEqual(["recent", "old"]);
+  });
+});
+
+describe("countdown", () => {
+  const event = make("a", "2027-03-20");
+
+  it("counts whole days in the São Paulo calendar", () => {
+    expect(daysUntil(event, new Date("2026-12-17T12:00:00-03:00"))).toBe(93);
+    expect(countdownLabel(event, new Date("2026-12-17T12:00:00-03:00"))).toBe("Faltam 93 dias");
+    expect(countdownLabel(event, new Date("2027-03-19T23:59:00-03:00"))).toBe("Falta 1 dia");
+    expect(countdownLabel(event, new Date("2027-03-20T08:00:00-03:00"))).toBe("É hoje");
+    expect(countdownLabel(event, new Date("2027-03-21T08:00:00-03:00"))).toBeNull();
+  });
+
+  it("splits the date for the calendar tile", () => {
+    expect(dateParts("2027-03-20")).toEqual({ day: "20", month: "mar", year: "2027" });
   });
 });
 

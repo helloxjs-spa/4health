@@ -60,15 +60,15 @@ export function FormFrame({
         aria-live="polite"
         className={
           state.message
-            ? `rounded-md border px-4 py-3 ${success ? "border-gold text-white" : "border-danger text-danger"}`
+            ? `rounded-md border px-4 py-3 ${success ? "border-gold text-fg" : "border-danger text-danger"}`
             : "sr-only"
         }
       >
         {state.message}
       </div>
 
-      <p className="text-sm text-mist">
-        Campos marcados com <span className="text-brand-yellow">*</span> são obrigatórios.
+      <p className="text-sm text-fg-muted">
+        Campos marcados com <span className="font-semibold text-accent">*</span> são obrigatórios.
       </p>
 
       {children}

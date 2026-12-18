@@ -59,6 +59,29 @@ export function pastEvents(now: Date, list: ReadonlyArray<EventItem> = events): 
   return list.filter((event) => !isUpcoming(event, now)).sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Whole days from today (in Brazil) until the event; 0 on the day, negative after. */
+export function daysUntil(event: EventItem, now: Date): number {
+  const toUtc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+  return Math.round((toUtc(event.date) - toUtc(todayInBrazil(now))) / 86_400_000);
+}
+
+/** "Faltam 95 dias" / "Falta 1 dia" / "É hoje" — or null once the event has passed. */
+export function countdownLabel(event: EventItem, now: Date): string | null {
+  const days = daysUntil(event, now);
+  if (days < 0) return null;
+  if (days === 0) return "É hoje";
+  return days === 1 ? "Falta 1 dia" : `Faltam ${days} dias`;
+}
+
+/** Parts for a calendar tile: { day: "20", month: "mar", year: "2027" }. */
+export function dateParts(date: string): { day: string; month: string; year: string } {
+  const value = new Date(`${date}T00:00:00Z`);
+  const month = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "short" })
+    .format(value)
+    .replace(".", "");
+  return { day: date.slice(8, 10), month, year: date.slice(0, 4) };
+}
+
 /** "sábado, 20 de março de 2027". The ISO date is read as UTC so it never shifts a day. */
 export function formatEventDate(date: string): string {
   return new Intl.DateTimeFormat("pt-BR", {

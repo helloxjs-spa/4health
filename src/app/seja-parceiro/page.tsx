@@ -25,9 +25,9 @@ export default function SejaParceiroPage() {
       <Section id="perfis" title="Para quem é">
         <ul className="grid gap-4 sm:grid-cols-2">
           {partnerProfiles.map((profile) => (
-            <li key={profile.id} className="rounded-xl border border-navy-700 bg-navy-950 p-6">
-              <h3 className="text-lg font-semibold text-gold">{profile.title}</h3>
-              <p className="mt-3 text-mist">{profile.text}</p>
+            <li key={profile.id} className="reveal card-hover rounded-2xl border border-line bg-card p-7">
+              <h3 className="text-lg font-semibold text-accent">{profile.title}</h3>
+              <p className="mt-3 text-fg-muted">{profile.text}</p>
             </li>
           ))}
         </ul>
@@ -35,7 +35,7 @@ export default function SejaParceiroPage() {
 
       <Section
         id="formulario"
-        tone="raised"
+        tone="light-alt"
         title="Conte seu interesse em ser parceiro"
         intro={
           <p>

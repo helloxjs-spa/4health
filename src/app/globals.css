@@ -3,35 +3,99 @@
 /*
  * 4Health brand tokens (briefing, section 05). HEX values were suggested
  * from the existing artwork, not from an approved brand manual.
- * Contrast checked against navy-950 (#050B15): gold 9.9:1, gray 10.6:1,
- * white 19.6:1 — all pass WCAG AA for body text.
  */
 @theme {
   --color-brand-black: #000000;
   --color-navy-950: #050b15; /* azul profundo — fundos principais */
+  --color-navy-900: #0a1628; /* derived: cards on navy-950 */
   --color-navy-800: #10243e; /* azul tecnológico — profundidade e grafismos */
   --color-navy-700: #1a3355; /* derived: borders on navy-800 */
   --color-gold: #ddb34f; /* dourado institucional — títulos e destaques */
+  --color-gold-700: #7a5c0e; /* derived: gold TEXT on light backgrounds (5.7:1 on ivory) */
   --color-brand-yellow: #f4b94e; /* amarelo da marca — número 4 e ações */
   --color-mist: #b8c1cc; /* cinza claro — textos secundários */
+  --color-ivory: #f8f6f1; /* derived: light sections */
   --color-whatsapp: #0e7a6e; /* white text on it: 5.3:1 */
-  --color-danger: #ff8a80; /* form errors: 8.6:1 on navy-950, 6.9:1 on navy-800 */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Tones. Every section declares one (`tone-dark`, `tone-light`, `tone-gold`)
+ * and components use the semantic colors below (`text-fg`, `bg-card`,
+ * `border-line`, `text-accent`…), so the same component works on any
+ * background. Contrast checked for every pair (WCAG AA):
+ *   dark  — fg 19.6:1, fg-muted 10.6:1, accent 9.9:1 on #050b15
+ *   light — fg 17:1, fg-muted 6.6:1, accent 5.7:1, danger 6:1 on #f8f6f1
+ *           (and higher on the white cards)
+ *   gold  — fg 9.9:1, fg-muted 7.1:1 on #ddb34f
+ * Focus outlines use --tone-focus, at least 3:1 against each surface.
+ */
+@theme inline {
+  --color-surface: var(--tone-surface);
+  --color-surface-2: var(--tone-surface-2);
+  --color-fg: var(--tone-fg);
+  --color-fg-muted: var(--tone-fg-muted);
+  --color-accent: var(--tone-accent);
+  --color-on-accent: var(--tone-on-accent);
+  --color-card: var(--tone-card);
+  --color-line: var(--tone-line);
+  --color-danger: var(--tone-danger);
+}
+
+:root,
+.tone-light {
+  --tone-surface: #f8f6f1;
+  --tone-surface-2: #efeadf;
+  --tone-fg: #0b1626;
+  --tone-fg-muted: #4b5a6e;
+  --tone-accent: #7a5c0e;
+  --tone-on-accent: #ffffff;
+  --tone-card: #ffffff;
+  --tone-line: #e2dac8;
+  --tone-focus: #10243e;
+  --tone-danger: #b42318;
+}
+
+.tone-dark {
+  --tone-surface: #050b15;
+  --tone-surface-2: #0a1628;
+  --tone-fg: #ffffff;
+  --tone-fg-muted: #b8c1cc;
+  --tone-accent: #ddb34f;
+  --tone-on-accent: #050b15;
+  --tone-card: #0a1628;
+  --tone-line: #1a3355;
+  --tone-focus: #f4b94e;
+  --tone-danger: #ff8a80;
+}
+
+.tone-gold {
+  --tone-surface: #ddb34f;
+  --tone-surface-2: #f4b94e;
+  --tone-fg: #050b15;
+  --tone-fg-muted: #1f2b3d;
+  --tone-accent: #050b15;
+  --tone-on-accent: #ddb34f;
+  --tone-card: #f8e2ae;
+  --tone-line: #b8902f;
+  --tone-focus: #050b15;
+  --tone-danger: #7a1010;
+}
+
+.tone-light,
+.tone-dark,
+.tone-gold {
+  color: var(--tone-fg);
+}
+
 @layer base {
   html {
-    @apply bg-navy-950 text-white antialiased;
+    @apply bg-navy-950 antialiased;
+    color: var(--tone-fg);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem; /* sticky header */
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   h1,
@@ -43,6 +107,283 @@
 
   /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.11). */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-yellow;
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Decorative backgrounds                                             */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Fine grid that fades towards the edges ("circuitos discretos"). */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(221 179 79 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(221 179 79 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
+  }
+
+  /* Same grid in navy, for the gold band. */
+  .bg-grid-ink {
+    background-image:
+      linear-gradient(to right, rgb(5 11 21 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(5 11 21 / 0.08) 1px, transparent 1px);
+  }
+
+  /* Soft light blobs behind dark hero areas. */
+  .glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .glow-gold {
+    background: radial-gradient(circle, rgb(221 179 79 / 0.35), transparent 70%);
+  }
+  .glow-blue {
+    background: radial-gradient(circle, rgb(56 120 200 / 0.35), transparent 70%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Animations — CSS only (the nonce CSP blocks inline styles, so no   */
+/* JS animation libraries). All of them stop with reduced motion.     */
+/* ------------------------------------------------------------------ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.15);
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes header-solid {
+  from {
+    background-color: rgb(5 11 21 / 0.7);
+    box-shadow: none;
+  }
+  to {
+    background-color: rgb(5 11 21 / 0.96);
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
+@layer components {
+  /* Entrance on page load (hero, page headers). Delay with [animation-delay:…]. */
+  .enter {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter-fade {
+    animation: fade-in 1.2s ease-out both;
+  }
+  .enter-scale {
+    animation: scale-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .drift {
+    animation: drift 16s ease-in-out infinite;
+  }
+  .spin-slow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 40s linear infinite;
+  }
+
+  /* SVG: a short bright dash travelling along a path (needs pathLength="100"). */
+  .pulse-line {
+    stroke-dasharray: 7 93;
+    animation: flow 6s linear infinite;
+  }
+  /* SVG: path drawing itself once (needs pathLength="1"). */
+  .draw-line {
+    stroke-dasharray: 1;
+    animation: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .node-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-pulse 3.2s ease-in-out infinite;
+  }
+  .ping-soft {
+    animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-driven effects: browsers without support simply show the content. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: fade-up linear both;
+        animation-timeline: view();
+        /* Fully opaque once the top edge is 160px inside the viewport, whatever the
+           element's height, so items near the page end never stay half-faded. */
+        animation-range: entry 0% entry 160px;
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      .header-scroll {
+        animation: header-solid linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 160px;
+      }
+    }
+  }
+
+  /* Lifted card with a gold bar that grows on hover. */
+  .card-hover {
+    position: relative;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .card-hover::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ddb34f, #f4b94e);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    border-color: #ddb34f;
+    box-shadow: 0 24px 48px -24px rgb(5 11 21 / 0.45);
+  }
+  .card-hover:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  /* A frozen pulse would look like a stray dash: hide it. */
+  .pulse-line {
+    display: none;
+  }
+  .card-hover:hover {
+    transform: none;
   }
 }

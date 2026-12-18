@@ -46,7 +46,7 @@ export function TextField({
       <label htmlFor={id} className={labelClass}>
         {label}
         {required ? (
-          <span aria-hidden="true" className="text-brand-yellow">
+          <span aria-hidden="true" className="text-accent">
             {" "}
             *
           </span>

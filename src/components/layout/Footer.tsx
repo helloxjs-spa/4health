@@ -16,8 +16,10 @@ export function Footer() {
   const edasiImage = <StaticImage image={edasiLogo} alt={group.name} width={120} />;
 
   return (
-    <footer className="mt-auto border-t border-navy-800 bg-brand-black">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="tone-dark relative mt-auto overflow-hidden bg-brand-black">
+      <div aria-hidden="true" className="h-px bg-linear-to-r from-transparent via-gold/70 to-transparent" />
+      <div aria-hidden="true" className="glow glow-gold -bottom-56 left-1/3 size-[420px] opacity-40" />
+      <Container className="relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-mist">{site.tagline}</p>
@@ -93,7 +95,7 @@ export function Footer() {
         </div>
       </Container>
 
-      <div className="border-t border-navy-800">
+      <div className="relative border-t border-navy-800">
         {/* Bottom padding keeps the legal links clear of the floating WhatsApp button. */}
         <Container className="flex flex-col gap-3 pt-5 pb-24 text-xs text-mist sm:flex-row sm:items-center sm:justify-between">
           <p>

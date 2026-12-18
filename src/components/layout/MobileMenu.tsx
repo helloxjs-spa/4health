@@ -10,6 +10,17 @@ import { isActivePath } from "./nav-utils";
 
 const PANEL_ID = "menu-mobile";
 
+// Items slide in one after the other (static class names for Tailwind).
+const MENU_DELAYS = [
+  "[animation-delay:0ms]",
+  "[animation-delay:40ms]",
+  "[animation-delay:80ms]",
+  "[animation-delay:120ms]",
+  "[animation-delay:160ms]",
+  "[animation-delay:200ms]",
+  "[animation-delay:240ms]",
+];
+
 /** Disclosure menu for small screens (button + list, WAI-ARIA pattern). */
 export function MobileMenu() {
   const pathname = usePathname();
@@ -63,17 +74,17 @@ export function MobileMenu() {
         id={PANEL_ID}
         aria-label="Principal"
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-navy-700 bg-navy-950 shadow-lg shadow-black/50"
+        className="enter-fade absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-navy-700 bg-navy-950 shadow-lg shadow-black/50 [animation-duration:0.3s]"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8">
-          {mainNav.map((item) => {
+        <ul className="mx-auto flex max-w-7xl flex-col px-5 py-3 sm:px-8">
+          {mainNav.map((item, index) => {
             const active = isActivePath(pathname, item.href);
             return (
-              <li key={item.href}>
+              <li key={item.href} className={`enter [animation-duration:0.45s] ${MENU_DELAYS[index] ?? ""}`}>
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-12 items-center border-b border-navy-800 text-base font-medium last:border-b-0 ${
+                  className={`flex min-h-12 items-center border-b border-navy-800 text-base font-medium ${
                     item.highlight ? "text-gold" : active ? "text-gold" : "text-white"
                   }`}
                 >

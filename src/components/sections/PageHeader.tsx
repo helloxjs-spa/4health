@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Section";
 
 import { CircuitLines } from "./CircuitLines";
 
-/** Top of inner pages: eyebrow, the page's single h1 and a lead text. */
+/** Top of inner pages: eyebrow, the page's single h1 and a lead text, with entrance animation. */
 export function PageHeader({
   eyebrow,
   title,
@@ -16,13 +16,31 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-navy-800 bg-gradient-to-b from-navy-800/50 to-navy-950">
-      <CircuitLines className="absolute top-1/2 -right-24 hidden w-[520px] -translate-y-1/2 text-gold/15 md:block" />
-      <Container className="relative py-16 sm:py-20">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-3 max-w-3xl text-3xl font-bold text-white sm:text-4xl lg:text-5xl">{title}</h1>
-        {children ? <div className="mt-6 max-w-2xl space-y-4 text-lg text-mist">{children}</div> : null}
+    <div className="tone-dark relative isolate overflow-hidden bg-surface">
+      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="glow glow-gold drift -top-40 right-[-10%] -z-10 size-[520px]" />
+      <div
+        aria-hidden="true"
+        className="glow glow-blue drift -bottom-48 left-[-10%] -z-10 size-[480px] [animation-delay:-8s]"
+      />
+      <CircuitLines
+        animated
+        className="enter-fade absolute top-1/2 -right-16 hidden w-[560px] -translate-y-1/2 text-gold/30 md:block"
+      />
+      <Container className="relative py-20 sm:py-28">
+        <div className="enter">
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h1 className="enter mt-4 max-w-3xl text-4xl leading-tight font-bold tracking-tight text-fg [animation-delay:120ms] sm:text-5xl">
+          {title}
+        </h1>
+        {children ? (
+          <div className="enter mt-6 max-w-2xl space-y-4 text-lg text-fg-muted [animation-delay:240ms]">
+            {children}
+          </div>
+        ) : null}
       </Container>
+      <div aria-hidden="true" className="h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
     </div>
   );
 }

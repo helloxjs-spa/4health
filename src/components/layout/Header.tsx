@@ -4,10 +4,11 @@ import { Logo } from "@/components/ui/Logo";
 import { DesktopNav } from "./DesktopNav";
 import { MobileMenu } from "./MobileMenu";
 
+/** Sticky dark header (the official logo exists only for dark backgrounds); turns solid on scroll. */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-navy-800 bg-navy-950/95 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between gap-6">
+    <header className="tone-dark header-scroll sticky top-0 z-40 border-b border-white/10 bg-navy-950/90 backdrop-blur-md">
+      <Container className="flex h-[4.5rem] items-center justify-between gap-6">
         <Logo priority />
         <DesktopNav />
         <MobileMenu />

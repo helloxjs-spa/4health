@@ -22,6 +22,21 @@ export const pillars = [
   },
 ] as const;
 
+/**
+ * Words of the scrolling band on the home page: the four pillars plus the
+ * areas named in the approved text "Um olhar para a tecnologia…" (about.ts).
+ */
+export const marqueeTopics = [
+  "Conhecimento",
+  "Cibersegurança",
+  "Colaboração",
+  "Governança",
+  "Networking",
+  "Risco",
+  "Inovação",
+  "Privacidade",
+] as const;
+
 /** Screenshots sent by the team — themes covered by 4Health's initiatives. */
 export const themes = [
   {
