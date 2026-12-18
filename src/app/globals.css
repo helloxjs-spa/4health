@@ -17,8 +17,8 @@
   --color-ivory: #f8f6f1; /* derived: light sections */
   --color-whatsapp: #0e7a6e; /* white text on it: 5.3:1 */
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
