@@ -4,7 +4,14 @@
  * values stay `null` / empty and the UI hides them or shows "em breve".
  */
 
-export type EventSponsor = { name: string };
+import type { StaticImageData } from "next/image";
+
+/**
+ * A confirmed sponsor. `logo` is the official file, imported from
+ * `src/assets/sponsors/` (only cropped/resized, never redrawn); `url` is the
+ * sponsor's site, or `null` for no link.
+ */
+export type EventSponsor = { name: string; logo: StaticImageData; url: string | null };
 
 export type EventItem = {
   slug: string;
@@ -15,7 +22,7 @@ export type EventItem = {
   region: string;
   /** Lets Eventos registration page; `null` = "Inscrições em breve". */
   registrationUrl: string | null;
-  /** Sponsors confirmed by the team; empty = section hidden. */
+  /** Sponsors confirmed by the team, shown as a logo marquee; empty = hidden. */
   sponsors: ReadonlyArray<EventSponsor>;
 };
 

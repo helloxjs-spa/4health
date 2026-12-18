@@ -66,7 +66,9 @@ Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+
 - Inscrições em eventos: link externo para a Lets Eventos (não embutir formulário/iframe).
 - WhatsApp: `https://wa.me/5511954203449?text=` + "Gostaria de mais informações sobre o evento e sobre a 4Health" (URL-encoded).
 - Dados estruturados: `Organization` (com `parentOrganization` Grupo EDASI), `Event` por evento, `WebSite` e `BreadcrumbList`. **Nunca** `MedicalOrganization`.
-- Fotos de pessoas (equipe, eventos) só com autorização de uso de imagem confirmada.
+- Fotos de pessoas reais (equipe, eventos) só com autorização de uso de imagem confirmada.
+- **Fotos ilustrativas** (geradas por IA ou de banco) são permitidas (decisão do usuário em 2026-12-18), desde que não sejam apresentadas como registro de evento da 4Health e não mostrem marcas de terceiros. As do site antigo estão em `_insumos/site-antigo/fotos/` (o hero usa `Sobre-a-4Health.jpeg`, espelhada). Cuidado: `Eventos-e-comunidade.jpeg` mostra marcas (Embracon, Azure, OpenAI), `4interacao-entre-participantes.jpeg` tem logos em camisetas e `1Abertura.jpeg` traz um "4Health" redesenhado na parede e no jaleco (não é o logo oficial).
+- **Patrocinadores**: esteira de logos (`SponsorsMarquee`) na home e em `/agenda`, rotulada "Patrocinadores do <evento>". Logos oficiais em `src/assets/sponsors/`, cadastrados em `sponsors` de `src/content/events.ts`; lista vazia = seção oculta.
 
 ## Segurança (obrigatória, não é opcional)
 
@@ -109,7 +111,7 @@ Mapa de páginas: `/` Início · `/quem-somos` · `/iniciativas` · `/agenda` (+
 
 ## Identidade visual
 
-Paleta: preto `#000000`, azul profundo `#050B15` (fundos), azul tecnológico `#10243E`, dourado `#DDB34F` (títulos/destaques), amarelo `#F4B94E` (número 4 e ações), branco `#FFFFFF`, cinza claro `#B8C1CC` (texto secundário). Tipografia: Plus Jakarta Sans em títulos e texto (escolha do usuário em 2026-12-17, no lugar de Montserrat + Inter). Visual: ondas digitais e circuitos discretos, detalhes dourados; fotos reais de pessoas e eventos; evitar cadeados, escudos e hackers encapuzados.
+Paleta: preto `#000000`, azul profundo `#050B15` (fundos), azul tecnológico `#10243E`, dourado `#DDB34F` (títulos/destaques), amarelo `#F4B94E` (número 4 e ações), branco `#FFFFFF`, cinza claro `#B8C1CC` (texto secundário). Tipografia: Plus Jakarta Sans em títulos e texto (escolha do usuário em 2026-12-17, no lugar de Montserrat + Inter). Visual: ondas digitais e circuitos discretos, detalhes dourados; fotos de pessoas em contexto de saúde e tecnologia (ilustrativas permitidas, ver "Regras de conteúdo"); evitar cadeados, escudos e hackers encapuzados.
 
 - **Ritmo claro/escuro (pedido do usuário em 2026-12-17: "muito genérico e escuro")**: cabeçalho, topo das páginas, blocos de destaque e rodapé escuros (o logo oficial só existe para fundo escuro, assim como o do Grupo EDASI); seções de conteúdo em marfim `#F8F6F1`; faixa dourada de CTA (o usuário aprovou essa faixa e o rodapé — manter).
 - **Tons** em `globals.css`: cada seção usa `tone-dark`, `tone-light` ou `tone-gold` (ou a prop `tone` de `Section`), e os componentes usam as cores semânticas `text-fg`, `text-fg-muted`, `text-accent`, `bg-card`, `border-line`, `bg-surface`. Não usar `text-white`/`text-mist`/`text-gold` em componentes que podem cair em fundo claro: dourado como **texto** em fundo claro é `#7A5C0E` (`text-accent`), o `#DDB34F` reprova contraste.

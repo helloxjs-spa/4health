@@ -8,8 +8,8 @@ import { DateTile } from "./DateTile";
 
 /**
  * One event in /agenda. Shows only validated data: registration button when
- * the Lets Eventos link exists, "Inscrições em breve" otherwise; sponsors
- * only when the team has confirmed them.
+ * the Lets Eventos link exists, "Inscrições em breve" otherwise. Sponsors
+ * appear in a separate logo marquee (SponsorsMarquee).
  */
 export function EventCard({
   event,
@@ -56,22 +56,6 @@ export function EventCard({
             </dd>
           </div>
         </dl>
-
-        {event.sponsors.length > 0 ? (
-          <div className="mt-6">
-            <h4 className="text-sm font-semibold text-accent">Patrocinadores</h4>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {event.sponsors.map((sponsor) => (
-                <li
-                  key={sponsor.name}
-                  className="rounded-full border border-line px-3 py-1 text-sm text-fg-muted"
-                >
-                  {sponsor.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
 
         {past ? null : (
           <div className="mt-8 border-t border-line pt-6">

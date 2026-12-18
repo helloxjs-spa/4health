@@ -184,6 +184,16 @@
   }
 }
 
+/* Hero photo settling in (slow zoom out). */
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes float {
   0%,
   100% {
@@ -286,6 +296,9 @@
 
   .float {
     animation: float 7s ease-in-out infinite;
+  }
+  .settle {
+    animation: settle 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
   }
   .drift {
     animation: drift 16s ease-in-out infinite;

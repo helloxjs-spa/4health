@@ -1,40 +1,49 @@
 import Link from "next/link";
 
+import heroPhoto from "@/assets/photos/hero-tecnologia-saude.webp";
+import heroPhotoMobile from "@/assets/photos/hero-tecnologia-saude-mobile.webp";
 import { Arrow } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import type { EventItem } from "@/content/events";
 import { dateParts } from "@/content/events";
 
-import { HeroNetwork } from "./HeroNetwork";
-
 /**
- * Full-screen home hero that sits under the transparent header: the animated
- * network fills the right side (where a photo would go), a dark veil keeps
- * the text readable and the bottom dissolves into the ivory section below.
+ * Full-screen home hero that sits under the transparent header: a full-bleed
+ * photo (slow zoom on load), navy veils that keep the text readable and a
+ * bottom that dissolves into the ivory section below.
  */
 export function HomeHero({ nextEvent }: { nextEvent: EventItem | undefined }) {
   const nextParts = nextEvent ? dateParts(nextEvent.date) : null;
 
   return (
     <div className="tone-dark relative isolate -mt-[4.5rem] flex min-h-svh flex-col overflow-hidden bg-surface">
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-20" />
-      <div aria-hidden="true" className="glow glow-gold drift -top-40 right-[10%] -z-20 size-[640px]" />
-      <div
-        aria-hidden="true"
-        className="glow glow-blue drift bottom-[5%] left-[-15%] -z-20 size-[640px] [animation-delay:-8s]"
-      />
-      <div
-        aria-hidden="true"
-        className="enter-fade absolute inset-y-0 -right-1/3 -z-20 flex w-[140%] items-center [animation-duration:1.6s] sm:-right-[12%] sm:w-[90%] lg:-right-[4%] lg:w-[62%]"
-      >
-        <HeroNetwork className="float w-full opacity-35 sm:opacity-60 lg:opacity-100" />
-      </div>
+      {/* Illustrative photo (not a 4Health event): decorative, so alt="". */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet={heroPhotoMobile.src} />
+        {/* Plain <img>: next/image adds inline styles the CSP blocks (see StaticImage). */}
+        <img
+          src={heroPhoto.src}
+          alt=""
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          fetchPriority="high"
+          decoding="async"
+          className="settle absolute inset-0 -z-20 size-full object-cover object-center lg:object-left"
+        />
+      </picture>
 
-      {/* Readability veil (left) and fade into the ivory content (bottom). */}
+      {/* Navy veils: behind the text (left), under the header (top) and a
+          brand-blue tint; then the fade into the ivory content (bottom). */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950 via-navy-950/75 to-transparent lg:via-navy-950/40"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950/95 via-navy-950/80 to-navy-950/30 lg:via-navy-950/65 lg:to-navy-950/5"
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-navy-950/80 to-transparent"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy-800/25 mix-blend-multiply" />
+      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-60" />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-b from-transparent via-ivory/50 to-ivory sm:h-28"

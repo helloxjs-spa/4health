@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { EventCard } from "@/components/sections/EventCard";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { SponsorsMarquee } from "@/components/sections/SponsorsMarquee";
 import { Section } from "@/components/ui/Section";
 import { countdownLabel, pastEvents, upcomingEvents } from "@/content/events";
 
@@ -40,6 +41,10 @@ export default function AgendaPage() {
           <p className="text-lg text-fg-muted">Novos encontros serão anunciados em breve.</p>
         )}
       </Section>
+
+      {upcoming.map((event) => (
+        <SponsorsMarquee key={event.slug} event={event} />
+      ))}
 
       {past.length > 0 ? (
         <Section id="realizados" tone="light-alt" title="Eventos realizados">

@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { EventHighlight } from "@/components/sections/EventHighlight";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { PillarsGrid } from "@/components/sections/PillarsGrid";
+import { SponsorsMarquee } from "@/components/sections/SponsorsMarquee";
 import { ThemesGrid } from "@/components/sections/ThemesGrid";
 import { TopicsMarquee } from "@/components/sections/TopicsMarquee";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -75,7 +76,12 @@ export default function HomePage() {
         <PillarsGrid detailed />
       </Section>
 
-      {nextEvent ? <EventHighlight event={nextEvent} now={now} /> : null}
+      {nextEvent ? (
+        <>
+          <EventHighlight event={nextEvent} now={now} />
+          <SponsorsMarquee event={nextEvent} />
+        </>
+      ) : null}
 
       <Section
         id="comunidade"
