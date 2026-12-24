@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
+import { AgendaHero } from "@/components/sections/AgendaHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { EventCard } from "@/components/sections/EventCard";
-import { PageHeader } from "@/components/sections/PageHeader";
+import { EventMarquee } from "@/components/sections/EventMarquee";
 import { SponsorsMarquee } from "@/components/sections/SponsorsMarquee";
 import { Section } from "@/components/ui/Section";
 import { countdownLabel, pastEvents, upcomingEvents } from "@/content/events";
@@ -21,14 +22,9 @@ export default function AgendaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Agenda" title="Próximos encontros">
-        <p>
-          Eventos e iniciativas que aproximam lideranças de tecnologia, segurança, risco, privacidade e
-          governança do ecossistema de saúde.
-        </p>
-      </PageHeader>
+      <AgendaHero event={upcoming[0]} now={now} />
 
-      <Section id="proximos" title="Próximos eventos">
+      <Section id="proximos" title="Próximos eventos" className="pt-12! sm:pt-14!">
         {upcoming.length > 0 ? (
           <ul className="space-y-6">
             {upcoming.map((event) => (
@@ -41,6 +37,8 @@ export default function AgendaPage() {
           <p className="text-lg text-fg-muted">Novos encontros serão anunciados em breve.</p>
         )}
       </Section>
+
+      {upcoming[0] ? <EventMarquee event={upcoming[0]} /> : null}
 
       {upcoming.map((event) => (
         <SponsorsMarquee key={event.slug} event={event} />

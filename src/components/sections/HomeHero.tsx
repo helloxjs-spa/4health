@@ -1,60 +1,40 @@
 import Link from "next/link";
 
-import heroPhoto from "@/assets/photos/hero-tecnologia-saude.webp";
-import heroPhotoMobile from "@/assets/photos/hero-tecnologia-saude-mobile.webp";
+import { AnimatedTitle } from "@/components/ui/AnimatedTitle";
 import { Arrow } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { Aurora } from "@/components/ui/Aurora";
+import { Label } from "@/components/ui/Label";
+import { HeroWaves } from "./hero-art/HeroWaves";
 import type { EventItem } from "@/content/events";
 import { dateParts } from "@/content/events";
 
 /**
- * Full-screen home hero that sits under the transparent header: a full-bleed
- * photo (slow zoom on load), navy veils that keep the text readable and a
- * bottom that dissolves into the ivory section below.
+ * Home hero: oversized headline over animated "ondas digitais" (HeroWaves)
+ * on deep navy, with the lead text and the actions below it.
+ * No photo (the user rejected the illustrative one). The quick-access tiles
+ * overlap its bottom edge (QuickLinks).
  */
 export function HomeHero({ nextEvent }: { nextEvent: EventItem | undefined }) {
   const nextParts = nextEvent ? dateParts(nextEvent.date) : null;
 
   return (
-    <div className="tone-dark relative isolate -mt-[4.5rem] flex min-h-svh flex-col overflow-hidden bg-surface">
-      {/* Illustrative photo (not a 4Health event): decorative, so alt="". */}
-      <picture>
-        <source media="(max-width: 767px)" srcSet={heroPhotoMobile.src} />
-        {/* Plain <img>: next/image adds inline styles the CSP blocks (see StaticImage). */}
-        <img
-          src={heroPhoto.src}
-          alt=""
-          width={heroPhoto.width}
-          height={heroPhoto.height}
-          fetchPriority="high"
-          decoding="async"
-          className="settle absolute inset-0 -z-20 size-full object-cover object-center lg:object-left"
-        />
-      </picture>
+    <div className="tone-dark relative isolate -mt-[4.5rem] flex flex-col overflow-clip bg-navy-950">
+      {/* Waves and soft colour behind the glass; a left fade keeps the text readable. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Aurora />
+        <HeroWaves className="enter-fade absolute inset-0 size-full" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-950/95 via-navy-950/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-navy-950 to-transparent" />
+      </div>
 
-      {/* Navy veils: behind the text (left), under the header (top) and a
-          brand-blue tint; then the fade into the ivory content (bottom). */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950/95 via-navy-950/80 to-navy-950/30 lg:via-navy-950/65 lg:to-navy-950/5"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-48 bg-linear-to-b from-navy-950/80 to-transparent"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy-800/25 mix-blend-multiply" />
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-60" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-b from-transparent via-ivory/50 to-ivory sm:h-28"
-      />
-
-      <Container className="flex flex-1 items-center pt-[4.5rem] pb-32 sm:pb-36">
-        <div className="max-w-2xl">
+      <Container className="flex flex-1 flex-col justify-end pt-32 pb-36 sm:pt-36 sm:pb-40">
+        <div className="enter flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Label>Tecnologia, inovação e cibersegurança na saúde</Label>
           {nextEvent && nextParts ? (
             <Link
               href="/agenda"
-              className="group enter inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 py-1.5 pr-4 pl-2 text-sm text-fg backdrop-blur-md transition-colors hover:border-gold"
+              className="group glass inline-flex items-center gap-3 rounded-full py-1.5 pr-4 pl-3 text-sm text-fg transition-colors hover:text-gold"
             >
               <span className="relative flex size-2.5">
                 <span aria-hidden="true" className="ping-soft absolute inset-0 rounded-full bg-gold" />
@@ -67,40 +47,52 @@ export function HomeHero({ nextEvent }: { nextEvent: EventItem | undefined }) {
               <Arrow className="text-gold" />
             </Link>
           ) : null}
+        </div>
 
-          <h1 className="enter mt-8 text-[2.6rem] leading-[1.08] font-semibold tracking-tight text-fg [animation-delay:150ms] sm:text-6xl xl:text-7xl">
-            O futuro da saúde se constrói{" "}
-            <span className="bg-linear-to-r from-gold to-brand-yellow bg-clip-text text-transparent">
-              em conjunto.
-            </span>
-          </h1>
-          <p className="enter mt-7 max-w-xl text-lg text-fg-muted [animation-delay:300ms] sm:text-xl">
-            Conectamos profissionais, instituições e empresas para impulsionar a evolução tecnológica e a
-            resiliência da saúde.
-          </p>
+        <AnimatedTitle
+          text="O futuro da saúde se constrói em conjunto."
+          accent={2}
+          startAt={2}
+          accentClassName="text-brand-yellow"
+          className="mt-6 max-w-[18ch] text-[3rem] leading-[0.9] font-black tracking-[-0.05em] text-fg sm:text-7xl lg:text-[6.5rem] xl:text-[7.5rem]"
+        />
 
-          <div className="enter mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 [animation-delay:450ms]">
-            <Link
-              href="/quem-somos"
-              className="group/btn inline-flex items-center gap-5 rounded-2xl border border-white/25 bg-white/10 py-1.5 pr-1.5 pl-6 font-semibold text-fg shadow-2xl shadow-black/30 backdrop-blur-md transition-colors duration-300 hover:border-gold/70 hover:bg-white/15"
-            >
-              Conheça a 4Health
-              <span
-                aria-hidden="true"
-                className="grid size-11 place-items-center rounded-xl bg-gold text-navy-950 transition-[transform,background-color] duration-300 group-hover/btn:rotate-45 group-hover/btn:bg-brand-yellow"
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,40rem)_1fr] lg:items-end">
+          {/* Lead text and actions, straight on the waves (no panel: user request 2026-12-24). */}
+          <div className="enter [animation-delay:800ms]">
+            <p className="text-lg text-fg sm:text-xl">
+              Conectamos profissionais, instituições e empresas para impulsionar a evolução tecnológica e a
+              resiliência da saúde.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                href="/quem-somos"
+                className="group/btn shine inline-flex items-center gap-5 rounded-full bg-brand-yellow py-1.5 pr-1.5 pl-7 font-bold text-navy-950 shadow-2xl shadow-gold/20 transition-colors duration-300 hover:bg-gold"
               >
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="size-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 14 14 6m-6.5 0H14v6.5" />
-                </svg>
-              </span>
-            </Link>
-            <Link
-              href="/seja-parceiro"
-              className="group inline-flex min-h-11 items-center gap-2 font-semibold text-fg transition-colors hover:text-gold"
-            >
-              Seja nosso parceiro
-              <Arrow />
-            </Link>
+                Conheça a 4Health
+                <span
+                  aria-hidden="true"
+                  className="grid size-11 place-items-center rounded-full bg-navy-950 text-brand-yellow transition-transform duration-300 group-hover/btn:rotate-45"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="size-4"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 14 14 6m-6.5 0H14v6.5" />
+                  </svg>
+                </span>
+              </Link>
+              <Link
+                href="/seja-parceiro"
+                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-fg transition-colors hover:text-gold"
+              >
+                Seja nosso parceiro
+                <Arrow />
+              </Link>
+            </div>
           </div>
         </div>
       </Container>

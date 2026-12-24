@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Roboto } from "next/font/google";
 import { connection } from "next/server";
 
 import { Footer } from "@/components/layout/Footer";
@@ -12,9 +12,16 @@ import { publicEnv } from "@/lib/env";
 import "./globals.css";
 
 // Downloaded at build time and self-hosted: browsers never contact Google.
-const jakarta = Plus_Jakarta_Sans({
+// Roboto (heavy weights) for headings, Inter for text — inspired by the
+// references the user chose on 2026-12-19.
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-roboto",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -38,7 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   await connection();
 
   return (
-    <html lang="pt-BR" className={jakarta.variable}>
+    <html lang="pt-BR" className={`${roboto.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <SkipLink />
         <Header />

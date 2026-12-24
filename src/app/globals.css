@@ -15,10 +15,10 @@
   --color-brand-yellow: #f4b94e; /* amarelo da marca — número 4 e ações */
   --color-mist: #b8c1cc; /* cinza claro — textos secundários */
   --color-ivory: #f8f6f1; /* derived: light sections */
-  --color-whatsapp: #0e7a6e; /* white text on it: 5.3:1 */
+  --color-whatsapp: #25d366; /* WhatsApp brand green; floating button is icon-only (aria-label), no text on it */
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
@@ -267,21 +267,6 @@
   }
 }
 
-/* Transparent over the dark page top, solid once the page scrolls. */
-@keyframes header-solid {
-  from {
-    background-color: rgb(5 11 21 / 0);
-    border-color: rgb(255 255 255 / 0);
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-  to {
-    background-color: rgb(5 11 21 / 0.96);
-    border-color: rgb(255 255 255 / 0.1);
-    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
-  }
-}
-
 @layer components {
   /* Entrance on page load (hero, page headers). Delay with [animation-delay:…]. */
   .enter {
@@ -307,6 +292,11 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: spin 40s linear infinite;
+  }
+  /* SVG: a wave drawn over two screens slides one screen sideways, looping (HeroWaves). */
+  .wave-slide {
+    transform-box: fill-box;
+    animation: marquee 50s linear infinite;
   }
 
   /* SVG: a short bright dash travelling along a path (needs pathLength="100"). */
@@ -344,13 +334,6 @@
         /* Fully opaque once the top edge is 160px inside the viewport, whatever the
            element's height, so items near the page end never stay half-faded. */
         animation-range: entry 0% entry 160px;
-      }
-    }
-    @supports (animation-timeline: scroll()) {
-      .header-scroll {
-        animation: header-solid linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 160px;
       }
     }
   }
@@ -396,11 +379,419 @@
   .marquee-track {
     animation: none !important;
   }
+  .wave-slide {
+    animation: none !important;
+  }
   /* A frozen pulse would look like a stray dash: hide it. */
   .pulse-line {
     display: none;
   }
   .card-hover:hover {
     transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero and scroll animations (2026-12-19). CSS only, like the rest.  */
+/* ------------------------------------------------------------------ */
+
+/* A word rising from behind its line (see AnimatedTitle). */
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 110%, 0) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Organic shape slowly changing (photo frames, gold blobs). */
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
+  }
+  33% {
+    border-radius: 44% 56% 60% 40% / 40% 58% 42% 60%;
+  }
+  66% {
+    border-radius: 52% 48% 38% 62% / 60% 40% 60% 40%;
+  }
+}
+
+/* Photo uncovered from the bottom on load. */
+@keyframes clip-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Background image drifting slower than the page (parallax). */
+@keyframes parallax {
+  from {
+    transform: translate3d(0, -8%, 0) scale(1.12);
+  }
+  to {
+    transform: translate3d(0, 8%, 0) scale(1.12);
+  }
+}
+
+/* Light sweeping across a button. */
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+@layer components {
+  .word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* Room for descenders and accents inside the mask. */
+    padding: 0.08em 0.02em 0.12em;
+    margin: -0.08em -0.02em -0.12em;
+  }
+  .word-rise {
+    display: inline-block;
+    animation: word-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .morph {
+    animation: morph 14s ease-in-out infinite;
+  }
+  .clip-up {
+    animation: clip-up 1.3s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .enter-left {
+    animation: slide-in-left 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter-right {
+    animation: slide-in-right 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter-zoom {
+    animation: zoom-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .grow-x {
+    transform-origin: left;
+    animation: grow-x 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Counter-rotation keeps items upright on a spinning orbit. */
+  .orbit {
+    animation: spin 36s linear infinite;
+  }
+  .orbit-upright {
+    animation: spin 36s linear infinite reverse;
+  }
+
+  /* Button with a light sweep on hover. */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .shine:hover::after {
+    animation: shine 0.9s ease-out;
+  }
+
+  /* Thin gold bar under the header showing how far the page has scrolled. */
+  .scroll-progress {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal-left {
+        animation: slide-in-left linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 200px;
+      }
+      .reveal-right {
+        animation: slide-in-right linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 200px;
+      }
+      .reveal-zoom {
+        animation: zoom-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 220px;
+      }
+      .reveal-line {
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 180px;
+      }
+      .parallax {
+        animation: parallax linear both;
+        animation-timeline: view();
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress {
+        display: block;
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No waiting for staggered entrances either. */
+  .word-rise,
+  .enter,
+  .enter-left,
+  .enter-right,
+  .enter-zoom,
+  .clip-up {
+    animation-delay: 0s !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Glass showcase ("vitrine de vidro", pedido de 2026-12-23).         */
+/* Frosted panes over soft colour fields, thin bright edges, a gloss  */
+/* on the top edge and a reflection that slides across on hover.      */
+/* Layout and motion inspired by noth.in and beetogreen.com.          */
+/* ------------------------------------------------------------------ */
+
+/* Light streak crossing a pane every few seconds (hero showcase). */
+@keyframes glass-sweep {
+  0% {
+    transform: translateX(-160%) rotate(18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(460%) rotate(18deg);
+  }
+}
+
+/* Word lighting up as it scrolls into the reading zone. */
+@keyframes word-light {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  /* Dark frosted pane (on navy, photos or colour fields). */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 60%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.26),
+      0 30px 60px -30px rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  /* Same pane, tinted navy enough to keep white text readable on any background. */
+  .glass-ink {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, rgb(10 22 40 / 0.88), rgb(5 11 21 / 0.76));
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 30px 60px -30px rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(22px) saturate(160%);
+  }
+
+  /* Light frosted pane (on ivory sections). */
+  .glass-light {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.62));
+    border: 1px solid rgb(255 255 255 / 0.95);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 30px 60px -30px rgb(16 36 62 / 0.35);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  /* Light pane for dark or coloured backgrounds: nearly opaque, so muted text keeps
+     its contrast (glass-light would turn grey over navy). */
+  .glass-frost {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.97), rgb(248 246 241 / 0.93));
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 30px 60px -30px rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  /* Glossy top half, like light on a display case. */
+  .glass-gloss::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 45%);
+    pointer-events: none;
+  }
+
+  /* Reflection sliding across the pane on hover (or on a loop with .glass-sweep). */
+  .glass-reflect {
+    overflow: hidden;
+  }
+  .glass-reflect::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    bottom: -50%;
+    left: 0;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+    transform: translateX(-160%) rotate(18deg);
+    transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+  .glass-reflect:hover::after,
+  .group:hover > .glass-reflect::after {
+    transform: translateX(460%) rotate(18deg);
+  }
+  .glass-sweep::after {
+    animation: glass-sweep 7s cubic-bezier(0.6, 0, 0.3, 1) 1.6s infinite;
+  }
+
+  .glow-yellow {
+    background: radial-gradient(circle, rgb(244 185 78 / 0.4), transparent 70%);
+  }
+  .glow-ivory {
+    background: radial-gradient(circle, rgb(221 179 79 / 0.22), transparent 70%);
+  }
+  .glow-sky {
+    background: radial-gradient(circle, rgb(120 160 220 / 0.22), transparent 70%);
+  }
+
+  /* Outlined display text (decorative marquee words). */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--tone-fg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .scroll-word {
+        animation: word-light linear both;
+        animation-timeline: view();
+        animation-range: cover 10% cover 38%;
+      }
+      /* Heading words rising as the heading enters (AnimatedTitle trigger="scroll"). */
+      .word-mask-scroll {
+        view-timeline-name: --word;
+      }
+      .word-rise-scroll {
+        display: inline-block;
+        animation: word-rise linear both;
+        animation-timeline: --word;
+        animation-range: entry 15% entry 85%;
+      }
+    }
+  }
+
+  /* Logo marquee moving left to right, paused while a logo is hovered/focused. */
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+  .marquee:focus-within .marquee-track,
+  .marquee-track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+/* Word lit in turn (InitiativeWords): bright and nudged right for a third of the
+   cycle, dimmed otherwise. The resting style is the lit one, so with reduced
+   motion every word simply stays visible. */
+@keyframes word-cycle {
+  0%,
+  28% {
+    color: var(--color-brand-yellow);
+    transform: translateX(0.4rem);
+  }
+  36%,
+  92% {
+    color: rgb(255 255 255 / 0.28);
+    transform: none;
+  }
+  100% {
+    color: var(--color-brand-yellow);
+    transform: translateX(0.4rem);
+  }
+}
+
+@layer components {
+  .word-cycle {
+    display: inline-block;
+    color: var(--tone-fg);
+    animation: word-cycle 7.2s ease-in-out infinite both;
   }
 }

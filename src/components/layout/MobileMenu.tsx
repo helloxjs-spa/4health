@@ -58,7 +58,7 @@ export function MobileMenu() {
         onClick={() => {
           setOpen((value) => !value);
         }}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-navy-700 px-3 text-sm font-medium"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 text-sm font-medium"
       >
         <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor">
@@ -74,9 +74,9 @@ export function MobileMenu() {
         id={PANEL_ID}
         aria-label="Principal"
         hidden={!open}
-        className="enter-fade absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-navy-700 bg-navy-950 shadow-lg shadow-black/50 [animation-duration:0.3s]"
+        className="enter-fade absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/12 bg-navy-950/95 shadow-2xl shadow-black/50 backdrop-blur-xl [animation-duration:0.3s]"
       >
-        <ul className="mx-auto flex max-w-7xl flex-col px-5 py-3 sm:px-8">
+        <ul className="flex flex-col px-5 py-3">
           {mainNav.map((item, index) => {
             const active = isActivePath(pathname, item.href);
             return (

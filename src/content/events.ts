@@ -6,12 +6,26 @@
 
 import type { StaticImageData } from "next/image";
 
+import { demoSponsors } from "./demo-sponsors";
+
 /**
- * A confirmed sponsor. `logo` is the official file, imported from
- * `src/assets/sponsors/` (only cropped/resized, never redrawn); `url` is the
- * sponsor's site, or `null` for no link.
+ * A confirmed sponsor, shown in the sponsors marquee ("esteira").
+ * - `logo`: the official file, imported from `src/assets/sponsors/` (only
+ *   cropped/resized, never redrawn). Shown on a white tile.
+ * - `url`: the sponsor's site, or `null` for no link.
+ * - `colors`: official brand colours (hex, `[main, secondary]`); the section
+ *   background takes them while the logo is hovered. Text colour is picked
+ *   automatically for contrast (`textToneFor`).
+ * - `about`: short text shown when the logo is hovered. Use only text sent
+ *   or approved by the sponsor/team — never write it ourselves.
  */
-export type EventSponsor = { name: string; logo: StaticImageData; url: string | null };
+export type EventSponsor = {
+  name: string;
+  logo: StaticImageData;
+  url: string | null;
+  colors: readonly [string, string];
+  about: string;
+};
 
 export type EventItem = {
   slug: string;
@@ -34,7 +48,7 @@ export const events: ReadonlyArray<EventItem> = [
     city: "Jaú",
     region: "SP",
     registrationUrl: null, // waiting: Lets Eventos link
-    sponsors: [], // waiting: sponsor list
+    sponsors: demoSponsors, // [A VALIDAR] fictitious brands (demo-sponsors.ts): blocks deploy
   },
 ];
 

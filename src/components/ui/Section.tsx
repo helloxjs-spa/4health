@@ -47,7 +47,7 @@ export function Section({
             {title ? (
               <h2
                 id={headingId}
-                className="mt-3 text-3xl leading-tight font-bold tracking-tight text-fg sm:text-4xl"
+                className="mt-3 text-3xl leading-[1.08] font-extrabold tracking-tight text-fg sm:text-4xl"
               >
                 {title}
               </h2>

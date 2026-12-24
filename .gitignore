@@ -30,9 +30,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files and secrets — only the empty template is committed
+# env files and secrets — only the empty template and the public production values are committed
 .env*
 !.env.example
+!.env.production
 .dev.vars*
 
 # cloudflare / opennext

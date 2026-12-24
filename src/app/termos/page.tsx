@@ -17,7 +17,7 @@ export default function TermosPage() {
   const email = site.contact.email;
   return (
     <>
-      <PageHeader eyebrow="Condições de uso" title="Termos de Uso" />
+      <PageHeader eyebrow="Condições de uso" title="Termos de Uso" tone="plain" />
       <Container className="py-12">
         <DraftNotice>
           Minuta preparada para revisão jurídica. Não publicar antes da aprovação: confirmar foro e data de

@@ -23,7 +23,10 @@ export function CtaBand({
       <div aria-hidden="true" className="glow drift -top-32 right-[10%] -z-10 size-[420px] bg-white/30" />
       <Container className="reveal flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
-          <h2 id="cta-titulo" className="text-3xl leading-tight font-bold tracking-tight text-fg sm:text-4xl">
+          <h2
+            id="cta-titulo"
+            className="text-3xl leading-[1.08] font-extrabold tracking-tight text-fg sm:text-4xl"
+          >
             {title}
           </h2>
           <p className="mt-3 text-lg text-fg-muted">{text}</p>

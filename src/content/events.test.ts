@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { isHexColor } from "@/lib/color";
+
 import type { EventItem } from "./events";
 import {
   countdownLabel,
@@ -24,6 +26,15 @@ const make = (slug: string, date: string): EventItem => ({
 });
 
 describe("events content", () => {
+  it("sponsors carry valid brand colours and an approved text", () => {
+    for (const event of events) {
+      for (const sponsor of event.sponsors) {
+        expect(sponsor.colors.every(isHexColor), sponsor.name).toBe(true);
+        expect(sponsor.about.trim(), sponsor.name).not.toBe("");
+      }
+    }
+  });
+
   it("has unique slugs and valid ISO dates", () => {
     const slugs = events.map((event) => event.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
